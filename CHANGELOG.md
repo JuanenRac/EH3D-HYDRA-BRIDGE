@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The validation of the repository refuses the address of a real machine of the workshop:** `tools/ci_validate.py` (the shared copy) fails when a tracked file holds it and asks for an address of the documentation range (192.0.2.0/24).
+
 ## [0.0.4] - More tests and the current shared checks
 
 - **Tests for the shared tools of the base:** `tools/test_shared_tools.py` adds 65 tests that run the lessons linter, the workflow check, the CHANGELOG check of a pull request and the banner check on small inputs made by the test itself: the findings of each rule, the baselines (damaged, missing, written and read again), the exit codes (0, 1 and 64) and the order and shape of what they print. The base now has 80 tests.
