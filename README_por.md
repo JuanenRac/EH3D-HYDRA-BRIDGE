@@ -6,20 +6,20 @@
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | <a href="README_zho.md">🇨🇳 中文</a> | <a href="README_jpn.md">🇯🇵 日本語</a> | 🇵🇹 <b>Português</b></p>
 
-### EH3D-HYDRA-BRIDGE: planeado como um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados. Ainda sem código.
+### EH3D-HYDRA-BRIDGE: planeado como um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados. Um contrato proposto; ainda sem adaptador.
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-80-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-93-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verificação de honestidade - o que funciona hoje:** nada. EH3D-HYDRA-BRIDGE está apenas planeado: não tem código, nem testes próprios, e nunca foi executado. O que existe é a base que todo o repositório da suite leva, mais o âmbito, os requisitos, as dependências, o modelo de ameaças e as decisões escritos em `docs/`.
+**Verificação de honestidade - o que funciona hoje:** nenhum adaptador. O EH3D-HYDRA-BRIDGE contém um contrato **proposto** da ponte ([docs/CONTRACT.md](docs/CONTRACT.md)) que nenhum ecossistema aceitou, os seus vetores de conformidade, um verificador desses vetores e um manifesto proposto que o concentrador de conectores do HYDRA-UMC ainda não aceita. Nada envia nem recebe uma mensagem, e nada atravessou uma rede.
 
 ---
 
@@ -31,7 +31,7 @@
 |---|---|
 | Versão | `0.0.4` |
 | Maturidade | Estrutura inicial |
-| Testes | 80 |
+| Testes | 93 |
 | Tecnologias | Markdown, Python 3.10+ |
 | Em hardware real | Ainda não executado em hardware |
 
@@ -45,15 +45,15 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 
 | Área | Estado | O que significa aqui |
 |---|---|---|
-| Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 80 testes da base correm na CI e passam. |
-| Testes | 🟠 | Só a base tem testes (80); o código do repositório terá os seus à medida que for escrito. |
+| Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 93 testes correm num computador e passam. |
+| Testes | 🟠 | 93 testes: 80 da base do repositório e 13 do contrato e do manifesto propostos. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
-| Função planeada | 🔴 | Por começar: nada da função planeada está escrito. |
-| Requisitos | 🔴 | Todos os requisitos estão apenas planeados: nenhum está implementado nem verificado. |
+| Requisitos | 🟠 | O contrato, a troca de ficheiros por hash e o manifesto são uma primeira proposta escrita com as suas verificações; as restantes capacidades estão apenas planeadas. |
+| Função planeada | 🔴 | Por começar: não há adaptador e nenhuma das quatro ligações funciona. |
 
 ## 🎯 Visão geral
 
-* **Planeado:** EH3D-HYDRA-BRIDGE pretende ser um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados. Está planeado como um adaptador num repositório próprio que comunica com o EH3D-SERVER, par dos adaptadores BRIDGE-* do HYDRA-UMC. Nada disto existe ainda.
+* **Planeado:** o EH3D-HYDRA-BRIDGE pretende ser um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados, num repositório próprio, a comunicar com o EH3D-SERVER, par dos adaptadores BRIDGE-* do HYDRA-UMC. O que existe é a proposta do contrato: oito tipos de mensagem para as quatro ligações, nenhum capaz de comandar uma máquina, com os ficheiros citados pelo seu SHA-256.
 
 ## 🧩 Papel no EH3D
 
@@ -76,11 +76,12 @@ python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
 python -I -m unittest discover -s tools -p "test_*.py"
+python -I tools/bridge_contract.py contract/vectors.json
 ```
 
 ## 🧪 Testes
 
-A base tem 80 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam. A CI executa a verificação do repositório, a das imagens e esses testes.
+Há 93 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam: 80 da base e 13 do contrato proposto (os seus vetores, o verificador de referência, o manifesto). Os vetores só foram avaliados pelo verificador deste repositório.
 
 ## 🏗️ Compilação e publicação
 
@@ -100,12 +101,15 @@ EH3D-HYDRA-BRIDGE/
 ├── docs/
 │   ├── architecture.json structure.json         os dados das duas imagens
 │   ├── SCOPE.md REQUIREMENTS.md                 o âmbito e o registo de requisitos com o teste de cada um
+│   ├── CONTRACT.md                              o contrato proposto da ponte
+│   ├── adapter-manifest.proposed.json           o manifesto proposto do adaptador
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relações com outros repositórios e modelo de ameaças
 │   ├── DECISIONS.md STATUS.md                   decisões que se aplicam aqui e estado honesto
 │   ├── NOT_YET.md RULES.md                      ideias para mais tarde e regras para escrever código
 │   └── adr/                                     os registos das decisões aceites
 ├── AGENTS.md                                    regras para quem altera o repositório
 ├── tools/                                       a verificação do repositório, os seus testes e as ferramentas das imagens
+├── contract/                                    os vetores de conformidade do contrato
 ├── images/                                      banner e as imagens de Arquitetura e Estrutura do repositório
 ├── .github/                                     fluxos de CI e do painel, modelos de issues e pull requests
 ├── eh3d.project.json                            manifesto: versão, papel, maturidade e comando de compilação
@@ -121,11 +125,11 @@ EH3D-HYDRA-BRIDGE/
 
 **Limites conhecidos hoje**
 
-* Apenas planeado: não há código, nada foi executado e nenhum requisito está implementado.
+* Não há adaptador. O contrato é uma proposta que ninguém aceitou, e o manifesto tem um proprietário que o concentrador de conectores do HYDRA-UMC não admite.
 
 **A seguir**
 
-* Esperar que os contratos de que este projeto depende sejam aceites (ver `docs/DEPENDENCIES.md`), escrever depois a primeira versão com testes e substituir as linhas de estado por resultados reais.
+* Acordar o contrato com o HYDRA-UMC, decidir quem é dono do adaptador do lado dele e depois escrever as identidades e a primeira ligação com testes.
 
 ## 🌍 Idiomas
 
@@ -144,6 +148,7 @@ O README e os textos existem em inglês, espanhol, francês, italiano, alemão, 
 * [Requisitos](docs/REQUIREMENTS.md): o registo das capacidades, o estado de cada uma e o teste que a mostra.
 * [Estado](docs/STATUS.md): o que existe, o que falta e o que continua em aberto.
 * [Ainda não](docs/NOT_YET.md): boas ideias que ficam fora desta versão.
+* [Contrato](docs/CONTRACT.md): as mensagens propostas da ponte e os seus vetores de conformidade.
 * [Regras para alterar o repositório](AGENTS.md): as regras para quem altera o repositório.
 
 ## 🤝 Contribuir e comunidade

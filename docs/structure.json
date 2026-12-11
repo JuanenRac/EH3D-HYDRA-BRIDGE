@@ -48,6 +48,32 @@
           }
         },
         {
+          "name": "CONTRACT.md",
+          "desc": {
+            "en": "the proposed contract of the bridge",
+            "es": "el contrato propuesto del puente",
+            "de": "der vorgeschlagene Vertrag der Brücke",
+            "fr": "le contrat proposé de la passerelle",
+            "it": "il contratto proposto del ponte",
+            "ja": "ブリッジ契約の提案",
+            "zh": "桥接契约提案",
+            "pt": "o contrato proposto da ponte"
+          }
+        },
+        {
+          "name": "adapter-manifest.proposed.json",
+          "desc": {
+            "en": "the proposed manifest of the adapter",
+            "es": "el manifiesto propuesto del adaptador",
+            "de": "das vorgeschlagene Manifest des Adapters",
+            "fr": "le manifeste proposé de l'adaptateur",
+            "it": "il manifesto proposto dell'adattatore",
+            "ja": "アダプターのマニフェスト案",
+            "zh": "适配器清单提案",
+            "pt": "o manifesto proposto do adaptador"
+          }
+        },
+        {
           "name": "DEPENDENCIES.md  THREAT_MODEL.md",
           "tree_name": "DEPENDENCIES.md THREAT_MODEL.md",
           "desc": {
@@ -154,6 +180,19 @@
             "pt": "a verificação do repositório, os seus testes e as ferramentas das imagens"
           },
           "name": "tools/"
+        },
+        {
+          "name": "contract/",
+          "desc": {
+            "en": "the conformance vectors of the contract",
+            "es": "los vectores de conformidad del contrato",
+            "de": "die Konformitätsvektoren des Vertrags",
+            "fr": "les vecteurs de conformité du contrat",
+            "it": "i vettori di conformità del contratto",
+            "ja": "契約の適合性ベクトル",
+            "zh": "契约的一致性向量",
+            "pt": "os vetores de conformidade do contrato"
+          }
         },
         {
           "name": "images/",

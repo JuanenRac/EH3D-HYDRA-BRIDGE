@@ -1,0 +1,51 @@
+{
+  "adapterId": "eh3d-bridge",
+  "schemaVersion": "1",
+  "protocol": "eh3d-hydra-bridge/0.1",
+  "authenticationRef": "env:EH3D_HYDRA_BRIDGE_TOKEN",
+  "sdkCompatibility": ">=0.6.3",
+  "ownerProject": "EH3D-HYDRA-BRIDGE",
+  "idempotency": "idempotent",
+  "targetKinds": [
+    "eh3d-server"
+  ],
+  "endpointSchema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "pattern": "^https://"
+      }
+    }
+  },
+  "healthCheck": {
+    "type": "none",
+    "reason": "no adapter exists yet"
+  },
+  "evidenceSchema": {
+    "type": "object",
+    "required": [
+      "messageId",
+      "sha256"
+    ]
+  },
+  "requiredSafetyGates": [],
+  "timeoutMs": 10000,
+  "capabilities": [
+    {
+      "name": "state.telemetry",
+      "mode": "read"
+    },
+    {
+      "name": "assembly.status",
+      "mode": "read"
+    },
+    {
+      "name": "vision.result",
+      "mode": "read"
+    }
+  ]
+}

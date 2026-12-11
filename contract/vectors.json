@@ -1,0 +1,698 @@
+{
+ "contract": "eh3d-hydra-bridge",
+ "version": "0.1",
+ "status": "proposed",
+ "messages": [
+  {
+   "name": "an assembly request with its bill of materials and placement file",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the status of a request, with an empty reason",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "req-1",
+     "state": "running",
+     "reason": ""
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a result without a report",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.result",
+    "payload": {
+     "requestId": "req-1",
+     "placed": 120,
+     "failed": 0
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a template published by EH3D",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "vision.template",
+    "payload": {
+     "templateId": "t-1",
+     "name": "fiducial"
+    },
+    "artifacts": [
+     {
+      "role": "template",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "image/png"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a template published by HYDRA-UMC",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "vision.template",
+    "payload": {
+     "templateId": "t-1",
+     "name": "fiducial"
+    },
+    "artifacts": [
+     {
+      "role": "template",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "image/png"
+     }
+    ]
+   }
+  },
+  {
+   "name": "an inspection that cannot judge, with its picture",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "vision.result",
+    "payload": {
+     "requestId": "req-1",
+     "templateId": "t-1",
+     "verdict": "cannot-judge"
+    },
+    "artifacts": [
+     {
+      "role": "image",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "image/png"
+     }
+    ]
+   }
+  },
+  {
+   "name": "telemetry of a machine",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "state.telemetry",
+    "payload": {
+     "machine": "cnc-1",
+     "state": "running",
+     "sequence": 0
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "the state of the cell",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "emergencyStop": false,
+     "sequence": 7
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "the model of an enclosure",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "twin.model",
+    "payload": {
+     "project": "amplifier",
+     "kind": "enclosure"
+    },
+    "artifacts": [
+     {
+      "role": "model",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "model/step"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a command of motion is not a type of the contract",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "machine.move",
+    "payload": {
+     "x": 1
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "EH3D cannot say the state of the cell",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "emergencyStop": false,
+     "sequence": 7
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "HYDRA-UMC cannot ask itself for an assembly",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a field that is not in the contract",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ],
+    "priority": "high"
+   }
+  },
+  {
+   "name": "a field of the payload that is not in the contract",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "emergencyStop": false,
+     "sequence": 7,
+     "releaseStop": true
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a field of the payload is missing",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "sequence": 7
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "the emergency stop as a text",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "emergencyStop": "false",
+     "sequence": 7
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "another version",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.2",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "emergencyStop": false,
+     "sequence": 7
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a short messageId",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "1",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "emergencyStop": false,
+     "sequence": 7
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "zero boards",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 0
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a number of boards with decimals",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 1.5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "an assembly request without its placement file",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "two bills of materials",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "an artifact on a message that carries none",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell-1",
+     "state": "idle",
+     "emergencyStop": false,
+     "sequence": 7
+    },
+    "artifacts": [
+     {
+      "role": "report",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "an artifact with a file inside",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv",
+      "content": "R1"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a hash in upper case",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175AA16ABCAE0E2A502645C4B17E91F3492DD37951413E86077C2107BD88",
+      "size": 24,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "an empty artifact",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "eh3d",
+    "type": "assembly.request",
+    "payload": {
+     "requestId": "req-1",
+     "project": "amplifier",
+     "boards": 5
+    },
+    "artifacts": [
+     {
+      "role": "bom",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 0,
+      "mediaType": "text/csv"
+     },
+     {
+      "role": "placement",
+      "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+      "size": 24,
+      "mediaType": "text/csv"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a name with a control character",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "state.cell",
+    "payload": {
+     "cell": "cell\n1",
+     "state": "idle",
+     "emergencyStop": false,
+     "sequence": 7
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a field given twice",
+   "valid": false,
+   "raw": "{\"contract\": \"eh3d-hydra-bridge\", \"version\": \"0.1\", \"messageId\": \"msg-00000001\", \"sender\": \"hydra\", \"type\": \"state.cell\", \"payload\": {\"cell\": \"cell-1\", \"state\": \"idle\", \"emergencyStop\": true, \"emergencyStop\": false, \"sequence\": 7}, \"artifacts\": []}"
+  },
+  {
+   "name": "not JSON",
+   "valid": false,
+   "raw": "{"
+  },
+  {
+   "name": "a list instead of an object",
+   "valid": false,
+   "raw": "[]"
+  }
+ ],
+ "artifacts": [
+  {
+   "name": "the cited file",
+   "valid": true,
+   "artifact": {
+    "role": "bom",
+    "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+    "size": 24,
+    "mediaType": "text/csv"
+   },
+   "content": "designator,value\nR1,10k\n"
+  },
+  {
+   "name": "a file of the same size with other content",
+   "valid": false,
+   "artifact": {
+    "role": "bom",
+    "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+    "size": 24,
+    "mediaType": "text/csv"
+   },
+   "content": "designator,value\nR1,12k\n"
+  },
+  {
+   "name": "a longer file",
+   "valid": false,
+   "artifact": {
+    "role": "bom",
+    "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+    "size": 24,
+    "mediaType": "text/csv"
+   },
+   "content": "designator,value\nR1,10k\n "
+  },
+  {
+   "name": "an empty file",
+   "valid": false,
+   "artifact": {
+    "role": "bom",
+    "sha256": "9972175aa16abcae0e2a502645c4b17e91f3492dd37951413e86077c2107bd88",
+    "size": 24,
+    "mediaType": "text/csv"
+   },
+   "content": ""
+  }
+ ]
+}

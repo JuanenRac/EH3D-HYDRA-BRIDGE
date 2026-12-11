@@ -1,8 +1,8 @@
 # EH3D-HYDRA-BRIDGE: requirements
 
-This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because the repository has no code: it holds the written scope, requirements, dependencies and threat model of a bridge that is not built.
+This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because there is no adapter: the repository holds the written scope, requirements, dependencies and threat model of a bridge that is not built, and a proposed contract with its checks.
 
-The register has 11 requirements: 3 implemented, 0 prototype, 8 planned and 0 validated. By progress: 3 done, 0 partial, 3 pending and 5 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 11 requirements: 3 implemented, 3 prototype, 5 planned and 0 validated. By progress: 3 done, 3 partial, 0 pending and 5 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -19,16 +19,16 @@ The check is `tools/test_requirements.py`: it reads this table, finds each test 
 
 | ID | Requirement | State | Progress | Evidence | Test | Limits |
 |---|---|---|---|---|---|---|
-| HBRI-001 | Write the contract of the bridge with conformance vectors that both sides pass. | planned | pending | none | `planned:test_contract::test_both_sides_pass_the_same_vectors` | Not written: the contract comes before any code and has to be accepted by both ecosystems. |
+| HBRI-001 | Write the contract of the bridge with conformance vectors that both sides pass. | prototype | partial | host-test | `test_contract::test_every_vector_is_judged_as_it_says` | A proposal that neither ecosystem has accepted; only the checker of this repository has judged the vectors. |
 | HBRI-002 | Separate service identities, tokens and mutual TLS: revoked, expired and scope-less credentials are refused. | planned | blocked | none | `planned:test_identity::test_revoked_expired_and_scopeless_credentials_are_refused` | Waits for the contract of the bridge and for the decision on the credentials of a service. |
-| HBRI-003 | Manifest of the adapter that the connector hub of HYDRA-UMC accepts. | planned | pending | none | `planned:test_manifest::test_the_hub_accepts_the_manifest` | Not written: it needs the contract and the format of the manifest of the hub. |
+| HBRI-003 | Manifest of the adapter that the connector hub of HYDRA-UMC accepts. | prototype | partial | host-test | `test_manifest::test_the_proposed_manifest_lacks_only_an_owner_the_hub_accepts` | The hub does not accept it: its schema takes only an owner of HYDRA-UMC or URTC. |
 | HBRI-004 | Assembly link: a pick-and-place request round-trips with status, results and traceability. | planned | blocked | none | `planned:test_assembly::test_a_request_round_trips_with_status_and_results` | Waits for the contract, the pick-and-place side of both ecosystems and a real machine for the last proof. |
 | HBRI-005 | Vision link: a template round-trips unchanged and inspection results return to the project. | planned | blocked | none | `planned:test_vision::test_a_template_round_trips_unchanged` | Waits for the contract and for the vision tool and nodes; the last proof needs a real machine. |
 | HBRI-006 | State link: telemetry out, cell state and emergency stop in, read-only. | planned | blocked | none | `planned:test_state::test_no_write_path_exists_for_the_cell_state` | Waits for the contract and for the telemetry types of EH3D-COMMON. |
 | HBRI-007 | Twin link: the models of the board and the enclosure reach the twin catalogue with their hashes. | planned | blocked | none | `planned:test_twin::test_published_models_keep_their_hashes` | Waits for the contract and for the models of the design tools. |
-| HBRI-008 | Exchange of artifacts by hash. | planned | pending | none | `planned:test_artifacts::test_an_artifact_is_cited_and_checked_by_its_hash` | Not written: it needs the contract and the container rule of EH3D-COMMON. |
+| HBRI-008 | Exchange of artifacts by hash. | prototype | partial | host-test | `test_contract::test_an_artifact_is_cited_and_checked_by_its_hash` | The rule and the check of a file; nothing stores or fetches one. |
 
-## The repository while it has no code
+## The repository while it has no adapter
 
 | ID | Requirement | State | Progress | Evidence | Test | Limits |
 |---|---|---|---|---|---|---|

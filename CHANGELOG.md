@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A first proposal of the contract of the bridge (not accepted by either ecosystem):** `docs/CONTRACT.md` defines one JSON message with eight types for the four links; the list is closed and no type commands a machine, and the state of the cell is only ever said by HYDRA-UMC. `contract/vectors.json` holds valid and invalid messages and `tools/bridge_contract.py` judges them; no program of HYDRA-UMC has.
+- **Files are exchanged by hash:** a message cites a file by role, SHA-256, size and media type, and a file that does not agree is thrown away.
+- **A proposed manifest of the adapter:** `docs/adapter-manifest.proposed.json`, with read capabilities only. The connector hub of HYDRA-UMC does not accept it yet, because its schema takes only an owner of HYDRA-UMC or URTC. 13 new tests.
+
 - **The validation of the repository refuses the address of a real machine of the workshop:** `tools/ci_validate.py` (the shared copy) fails when a tracked file holds it and asks for an address of the documentation range (192.0.2.0/24).
 
 ## [0.0.4] - More tests and the current shared checks

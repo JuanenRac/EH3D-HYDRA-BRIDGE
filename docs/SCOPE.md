@@ -1,6 +1,6 @@
 # EH3D-HYDRA-BRIDGE: scope
 
-Status: **planned**. EH3D-HYDRA-BRIDGE has no code. This page says what it is meant to do, what it will not do and where it sits; nothing here has been built or run. This page says what it is for, what it will not do and where it sits among the other programs of the suite.
+Status: **planned**. EH3D-HYDRA-BRIDGE has no adapter: only a proposed contract (`CONTRACT.md`) with its checks. This page says what it is meant to do, what it will not do and where it sits; no adapter has been built or run. This page says what it is for, what it will not do and where it sits among the other programs of the suite.
 
 ## Purpose
 

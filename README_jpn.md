@@ -6,20 +6,20 @@
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | <a href="README_zho.md">🇨🇳 中文</a> | 🇯🇵 <b>日本語</b> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D-HYDRA-BRIDGE：バージョン管理された契約を通じてデータを交換する、EH3D と HYDRA-UMC の間のアダプターとして計画中。コードはまだありません。
+### EH3D-HYDRA-BRIDGE：バージョン管理された契約を通じてデータを交換する、EH3D と HYDRA-UMC の間のアダプターとして計画中。契約は提案段階で、アダプターはまだありません。
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-80-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-93-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**正直さの確認 - 今日実際に動くもの：** 何も動いていません。EH3D-HYDRA-BRIDGE は計画段階にあるだけで、コードも独自のテストもなく、一度も実行されていません。あるのは、スイートの全リポジトリが持つ基本構成と、`docs/` に書かれた範囲、要件、依存関係、脅威モデル、決定事項だけです。
+**正直さの確認 - 今日実際に動くもの：** アダプターはありません。EH3D-HYDRA-BRIDGE にあるのは、どちらのエコシステムもまだ承認していないブリッジ契約の**提案**（[docs/CONTRACT.md](docs/CONTRACT.md)）、その適合性ベクトル、ベクトルの検査ツール、そして HYDRA-UMC のコネクターハブがまだ受け付けないマニフェスト案です。メッセージを送受信するものはなく、ネットワークを通ったこともありません。
 
 ---
 
@@ -31,7 +31,7 @@
 |---|---|
 | バージョン | `0.0.4` |
 | 成熟度 | 足場 |
-| テスト | 80 |
+| テスト | 93 |
 | 技術スタック | Markdown, Python 3.10+ |
 | 実機での動作 | まだハードウェアでは実行していません |
 
@@ -45,15 +45,15 @@
 
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
-| リポジトリ チェック | 🟡 | リポジトリ チェック、画像のチェック、基盤の 80 件のテストは CI で実行され、通っています。 |
-| テスト | 🟠 | テストがあるのは基盤だけ（80 件）です。リポジトリのコードには、書かれるにつれて専用のテストが加わります。 |
+| リポジトリ チェック | 🟡 | リポジトリ チェック、画像のチェック、93 件のテストはコンピューター上で実行され、通っています。 |
+| テスト | 🟠 | 93 件：リポジトリの基盤が 80 件、契約とマニフェストの提案が 13 件。 |
 | 実機 | 🟠 | どの機械やボードでも実行していません。ここにあるものは、ハードウェア上で試していません。 |
-| 計画中の機能 | 🔴 | 未着手：計画した機能はまだ何も書かれていません。 |
-| 要件 | 🔴 | すべての要件は計画のみ：実装も検証もされていません。 |
+| 要件 | 🟠 | 契約、ハッシュによるファイル交換、マニフェストは検査付きの最初の提案です。その他の機能は計画のみです。 |
+| 計画中の機能 | 🔴 | 未着手：アダプターはなく、4 つの連携はいずれも動きません。 |
 
 ## 🎯 概要
 
-* **計画中：** EH3D-HYDRA-BRIDGE は、バージョン管理された契約を通じてデータを交換する、EH3D と HYDRA-UMC の間のアダプターとなることを目指しています。独立したリポジトリに置き、EH3D-SERVER と通信するアダプターとして計画されており、HYDRA-UMC の BRIDGE-* アダプターに対応するものです。これらはまだ何も存在しません。
+* **計画中：** EH3D-HYDRA-BRIDGE は、バージョン管理された契約を通じてデータを交換する EH3D と HYDRA-UMC の間のアダプターを目指し、独立したリポジトリで EH3D-SERVER と通信します（HYDRA-UMC の BRIDGE-* アダプターに対応）。現在あるのは契約の提案です。4 つの連携に対する 8 種類のメッセージで、機械を操作できるものは一つもなく、ファイルは SHA-256 で参照します。
 
 ## 🧩 EH3D での役割
 
@@ -76,11 +76,12 @@ python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
 python -I -m unittest discover -s tools -p "test_*.py"
+python -I tools/bridge_contract.py contract/vectors.json
 ```
 
 ## 🧪 テスト
 
-基盤には 80 件のテストがあり（`python -I -m unittest discover -s tools -p "test_*.py"`）、通っています。CI はリポジトリ チェック、画像のチェック、これらのテストを実行します。
+テストは 93 件あり（`python -I -m unittest discover -s tools -p "test_*.py"`）、すべて通ります：基盤が 80 件、契約の提案が 13 件（ベクトル、参照検査ツール、マニフェスト）。ベクトルを判定したのはこのリポジトリの検査ツールだけです。
 
 ## 🏗️ ビルドとリリース
 
@@ -100,12 +101,15 @@ EH3D-HYDRA-BRIDGE/
 ├── docs/
 │   ├── architecture.json structure.json         2 つの図のデータ
 │   ├── SCOPE.md REQUIREMENTS.md                 範囲と、要件一覧およびそれぞれのテスト
+│   ├── CONTRACT.md                              ブリッジ契約の提案
+│   ├── adapter-manifest.proposed.json           アダプターのマニフェスト案
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          他のリポジトリとの関係と脅威モデル
 │   ├── DECISIONS.md STATUS.md                   適用される決定事項と正直な状況
 │   ├── NOT_YET.md RULES.md                      後回しにしたアイデアとコードの記述規則
 │   └── adr/                                     承認された決定の記録
 ├── AGENTS.md                                    リポジトリを変更する人のための規則
 ├── tools/                                       リポジトリ チェック、そのテスト、画像のツール
+├── contract/                                    契約の適合性ベクトル
 ├── images/                                      バナーとアーキテクチャ・リポジトリ構成の図
 ├── .github/                                     CI とダッシュボードのワークフロー、Issue と PR のテンプレート
 ├── eh3d.project.json                            マニフェスト：バージョン、役割、成熟度、ビルドコマンド
@@ -121,11 +125,11 @@ EH3D-HYDRA-BRIDGE/
 
 **現時点で分かっている制限**
 
-* 計画のみ：コードはなく、何も実行されておらず、実装済みの要件もありません。
+* アダプターはありません。契約はまだ誰も承認していない提案で、マニフェストの所有者は HYDRA-UMC のコネクターハブが受け付けないものです。
 
 **次のステップ**
 
-* このプロジェクトが依存する契約が承認されるのを待ち（`docs/DEPENDENCIES.md` を参照）、その後テスト付きで最初のバージョンを書き、状態の行を実際の結果に置き換えます。
+* HYDRA-UMC と契約を合意し、先方のアダプターの所有者を決めてから、認証と最初の連携をテスト付きで作成します。
 
 ## 🌍 言語
 
@@ -144,6 +148,7 @@ README とテキストは、英語、スペイン語、フランス語、イタ�
 * [要件](docs/REQUIREMENTS.md)： 機能の一覧、それぞれの状態、それを示すテスト。
 * [状況](docs/STATUS.md)： 存在するもの、足りないもの、まだ未決のこと。
 * [まだ対象外](docs/NOT_YET.md)： このバージョンに含めなかった良いアイデア。
+* [契約](docs/CONTRACT.md)： ブリッジのメッセージ案と適合性ベクトル。
 * [リポジトリ変更の規則](AGENTS.md)： リポジトリを変更する人のための規則。
 
 ## 🤝 コントリビュートとコミュニティ

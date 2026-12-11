@@ -6,20 +6,20 @@
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | 🇨🇳 <b>中文</b> | <a href="README_jpn.md">🇯🇵 日本語</a> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D-HYDRA-BRIDGE：计划作为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器。尚无代码。
+### EH3D-HYDRA-BRIDGE：计划作为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器。目前只有一份契约提案，还没有适配器。
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-80-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-93-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**诚实性核对 - 今天真正能运行的内容：** 没有任何东西在运行。EH3D-HYDRA-BRIDGE 仅处于计划阶段：没有代码，没有自己的测试，也从未运行过。现有的只是套件中每个仓库都具备的基础，以及写在 `docs/` 中的范围、需求、依赖、威胁模型和决策。
+**诚实性核对 - 今天真正能运行的内容：** 没有适配器。EH3D-HYDRA-BRIDGE 包含一份桥接契约的**提案**（[docs/CONTRACT.md](docs/CONTRACT.md)），两个生态系统都尚未接受；还有它的一致性向量、这些向量的检查器，以及一份 HYDRA-UMC 连接器中心尚不接受的清单提案。没有任何程序发送或接收消息，也从未经过网络。
 
 ---
 
@@ -31,7 +31,7 @@
 |---|---|
 | 版本 | `0.0.4` |
 | 成熟度 | 脚手架 |
-| 测试 | 80 |
+| 测试 | 93 |
 | 技术栈 | Markdown, Python 3.10+ |
 | 真实硬件 | 尚未在硬件上运行 |
 
@@ -45,15 +45,15 @@
 
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
-| 仓库检查 | 🟡 | 仓库检查、图片检查以及基础部分的 80 个测试都在 CI 中运行并通过。 |
-| 测试 | 🟠 | 只有基础部分有测试（80 个）；仓库的代码会在编写时获得自己的测试。 |
+| 仓库检查 | 🟡 | 仓库检查、图片检查和 93 个测试在计算机上运行并通过。 |
+| 测试 | 🟠 | 93 个测试：仓库基础部分 80 个，契约与清单提案 13 个。 |
 | 真实硬件 | 🟠 | 没有在任何机床或电路板上运行过：这里没有任何内容在硬件上试过。 |
-| 计划的功能 | 🔴 | 未开始：计划的功能尚未编写任何内容。 |
-| 需求 | 🔴 | 所有需求都只是计划：没有一项已实现或已验证。 |
+| 需求 | 🟠 | 契约、按哈希交换文件和清单是第一版书面提案并带有检查；其余能力仅在计划中。 |
+| 计划的功能 | 🔴 | 未开始：没有适配器，四条链路都不能工作。 |
 
 ## 🎯 概述
 
-* **计划中：** EH3D-HYDRA-BRIDGE 的目标是成为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器。计划作为独立仓库中的适配器，与 EH3D-SERVER 通信，对应 HYDRA-UMC 的 BRIDGE-* 适配器。这些目前都还不存在。
+* **计划中：** EH3D-HYDRA-BRIDGE 的目标是成为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器，位于独立仓库，与 EH3D-SERVER 通信，对应 HYDRA-UMC 的 BRIDGE-* 适配器。现有内容是契约提案：四条链路的八种消息类型，其中没有任何一种能指挥机器，文件以其 SHA-256 引用。
 
 ## 🧩 在 EH3D 中的角色
 
@@ -76,11 +76,12 @@ python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
 python -I -m unittest discover -s tools -p "test_*.py"
+python -I tools/bridge_contract.py contract/vectors.json
 ```
 
 ## 🧪 测试
 
-基础部分有 80 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），并且都通过。CI 运行仓库检查、图片检查和这些测试。
+共有 93 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），全部通过：基础部分 80 个，契约提案 13 个（向量、参考检查器、清单）。这些向量目前只经过本仓库检查器的判断。
 
 ## 🏗️ 构建与发布
 
@@ -100,12 +101,15 @@ EH3D-HYDRA-BRIDGE/
 ├── docs/
 │   ├── architecture.json structure.json         两张图的数据
 │   ├── SCOPE.md REQUIREMENTS.md                 范围，以及带有各项测试的需求登记表
+│   ├── CONTRACT.md                              桥接契约提案
+│   ├── adapter-manifest.proposed.json           适配器清单提案
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          与其他仓库的关系和威胁模型
 │   ├── DECISIONS.md STATUS.md                   适用的决策和如实的状态
 │   ├── NOT_YET.md RULES.md                      留待以后的想法和编写代码的规则
 │   └── adr/                                     已接受的决策记录
 ├── AGENTS.md                                    修改仓库的人需遵守的规则
 ├── tools/                                       仓库检查、其测试以及图片工具
+├── contract/                                    契约的一致性向量
 ├── images/                                      横幅图以及架构和仓库结构图片
 ├── .github/                                     CI 与仪表板工作流、Issue 和 PR 模板
 ├── eh3d.project.json                            清单：版本、角色、成熟度和构建命令
@@ -121,11 +125,11 @@ EH3D-HYDRA-BRIDGE/
 
 **目前已知的限制**
 
-* 仅为计划：没有代码，没有运行过任何东西，也没有已实现的需求。
+* 没有适配器。契约只是尚无人接受的提案，清单中的所有者是 HYDRA-UMC 连接器中心不接受的。
 
 **下一步**
 
-* 等待本项目所依赖的契约被接受（见 `docs/DEPENDENCIES.md`），然后编写带测试的第一个版本，并用真实结果替换状态行。
+* 与 HYDRA-UMC 商定契约，决定其一侧适配器的归属，然后编写身份认证和第一条链路及其测试。
 
 ## 🌍 语言
 
@@ -144,6 +148,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 * [需求](docs/REQUIREMENTS.md)： 功能登记表、每项的状态以及证明它的测试。
 * [状态](docs/STATUS.md)： 已有的、缺少的和仍未决定的。
 * [暂不包含](docs/NOT_YET.md)： 本版本暂不包含的好想法。
+* [契约](docs/CONTRACT.md)： 桥接的消息提案及其一致性向量。
 * [修改仓库的规则](AGENTS.md)： 修改本仓库的人需要遵守的规则。
 
 ## 🤝 参与贡献与社区
