@@ -54,7 +54,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 93 tests tournent sur un ordinateur et réussissent. |
 | Tests | 🟠 | 93 tests : 80 de la base du dépôt et 13 du contrat et du manifeste proposés. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
-| Exigences | 🟠 | Le contrat, l'échange de fichiers par empreinte et le manifeste sont une première proposition écrite avec ses contrôles ; les autres capacités sont seulement prévues. |
+| Exigences | 🟠 | Sur les 11 exigences, 3 sont mises en œuvre, 3 sont au stade de prototype et 5 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 | Fonction prévue | 🔴 | Pas commencée : il n'y a pas d'adaptateur et aucun des quatre liens ne fonctionne. |
 
 ## 🎯 Présentation

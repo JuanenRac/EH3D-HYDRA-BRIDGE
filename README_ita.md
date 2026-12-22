@@ -54,7 +54,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 93 test girano su un computer e passano. |
 | Test | 🟠 | 93 test: 80 della base del repository e 13 del contratto e del manifesto proposti. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
-| Requisiti | 🟠 | Il contratto, lo scambio di file tramite hash e il manifesto sono una prima proposta scritta con i suoi controlli; le altre capacità sono solo pianificate. |
+| Requisiti | 🟠 | Dei 11 requisiti, 3 sono implementati, 3 a livello di prototipo e 5 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
 | Funzione pianificata | 🔴 | Non iniziata: non c'è un adattatore e nessuno dei quattro collegamenti funziona. |
 
 ## 🎯 Panoramica

@@ -54,7 +54,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Repository checks | 🟡 | The repository check, the check of the pictures and the 93 tests run on a computer and pass. |
 | Tests | 🟠 | 93 tests: 80 of the base of the repository and 13 of the proposed contract and manifest. |
 | Real hardware | 🟠 | Not run on any machine or board: nothing here has been tried on hardware. |
-| Requirements | 🟠 | The contract, the exchange of files by hash and the manifest are a first proposal on paper with its checks; the other capabilities are only planned. |
+| Requirements | 🟠 | Of the 11 requirements, 3 are implemented, 3 are at prototype and 5 are planned; none is validated, and everything has only run on data made by the tests. |
 | Planned function | 🔴 | Not started: there is no adapter and none of the four links works. |
 
 ## 🎯 Overview

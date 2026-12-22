@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The requirement row of the project status in the eight READMEs gives the numbers of the register of requirements (implemented, prototype and planned).
+
 - The README now starts with the name and e-mail of the author.
 
 ## [0.0.5] - First proposal of the bridge contract

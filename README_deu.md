@@ -54,7 +54,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 93 Tests laufen auf einem Rechner und bestehen. |
 | Tests | 🟠 | 93 Tests: 80 der Basis des Repositorys und 13 für den vorgeschlagenen Vertrag und das Manifest. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
-| Anforderungen | 🟠 | Vertrag, Dateiaustausch über Hashes und Manifest sind ein erster schriftlicher Vorschlag mit Prüfungen; die übrigen Fähigkeiten sind nur geplant. |
+| Anforderungen | 🟠 | Von den 11 Anforderungen sind 3 umgesetzt, 3 im Prototyp und 5 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 | Geplante Funktion | 🔴 | Nicht begonnen: Es gibt keinen Adapter, und keine der vier Verbindungen funktioniert. |
 
 ## 🎯 Überblick

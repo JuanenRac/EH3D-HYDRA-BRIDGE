@@ -54,7 +54,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 93 testes correm num computador e passam. |
 | Testes | 🟠 | 93 testes: 80 da base do repositório e 13 do contrato e do manifesto propostos. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
-| Requisitos | 🟠 | O contrato, a troca de ficheiros por hash e o manifesto são uma primeira proposta escrita com as suas verificações; as restantes capacidades estão apenas planeadas. |
+| Requisitos | 🟠 | Dos 11 requisitos, 3 estão implementados, 3 em protótipo e 5 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
 | Função planeada | 🔴 | Por começar: não há adaptador e nenhuma das quatro ligações funciona. |
 
 ## 🎯 Visão geral
