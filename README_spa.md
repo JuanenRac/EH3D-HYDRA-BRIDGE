@@ -54,7 +54,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 93 pruebas se ejecutan en un ordenador y pasan. |
 | Pruebas | 🟠 | 93 pruebas: 80 de la base del repositorio y 13 del contrato y el manifiesto propuestos. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
-| Requisitos | 🟠 | El contrato, el intercambio de ficheros por hash y el manifiesto son una primera propuesta escrita con sus comprobaciones; las demás capacidades solo están planificadas. |
+| Requisitos | 🟠 | De los 11 requisitos, 3 están implementados, 3 en prototipo y 5 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 | Función planificada | 🔴 | Sin empezar: no hay adaptador y ninguno de los cuatro enlaces funciona. |
 
 ## 🎯 Resumen
