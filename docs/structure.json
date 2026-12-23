@@ -50,14 +50,14 @@
         {
           "name": "CONTRACT.md",
           "desc": {
-            "en": "the proposed contract of the bridge",
-            "es": "el contrato propuesto del puente",
-            "de": "der vorgeschlagene Vertrag der Brücke",
-            "fr": "le contrat proposé de la passerelle",
-            "it": "il contratto proposto del ponte",
-            "ja": "ブリッジ契約の提案",
-            "zh": "桥接契约提案",
-            "pt": "o contrato proposto da ponte"
+            "en": "the contract of the bridge and its identities",
+            "es": "el contrato del puente y sus identidades",
+            "de": "der Vertrag der Brücke und seine Identitäten",
+            "fr": "le contrat de la passerelle et ses identités",
+            "it": "il contratto del ponte e le sue identità",
+            "ja": "ブリッジ契約とそのアイデンティティ",
+            "zh": "桥接契约及其身份",
+            "pt": "o contrato da ponte e as suas identidades"
           }
         },
         {

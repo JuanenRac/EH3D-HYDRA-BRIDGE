@@ -1,10 +1,10 @@
 # EH3D-HYDRA-BRIDGE: the contract of the bridge
 
-Status: **proposed, version 0.1**. Neither ecosystem has accepted it, no adapter sends or receives these messages and nothing here has crossed a network. It is written so that both sides can discuss something exact. While it is proposed it may change in any way.
+Status: **proposed, version 0.1**. HYDRA-UMC has not accepted it, no adapter sends or receives these messages and nothing here has crossed a network. It is written so that both sides can discuss something exact. The manifest proposes that the adapter belongs to EH3D (this repository). While it is proposed it may change in any way.
 
 ## What it is for
 
-The messages that EH3D and HYDRA-UMC exchange through the bridge, for the four links of the scope: assembly, vision, state and twin. It says nothing about the transport, the identities or the credentials: those are another requirement (HBRI-002).
+The messages that EH3D and HYDRA-UMC exchange through the bridge, for the four links of the scope: assembly, vision, state and twin. It says nothing about the transport; the identities and the credentials are in the section "Identities" below.
 
 ## The message
 
@@ -54,6 +54,31 @@ A file never travels inside a message. The message cites it, and the receiver fe
 
 The receiver uses a file only when its size and its SHA-256 are the cited ones; a file that does not agree is thrown away and the message counts as not received. The same hash is the same file, so it is fetched once.
 
+## Identities
+
+Each side has one service identity, `eh3d-adapter` and `hydra-adapter`, with its own credential. A credential is a record with exactly these fields:
+
+| Field | Value |
+|---|---|
+| `identity` | the name of the side followed by `-adapter` |
+| `side` | `eh3d` or `hydra`: the `sender` it may put in a message |
+| `scopes` | a list of types of the contract that it may send, without repeats; **an empty list is refused** |
+| `notBefore`, `expires` | whole seconds; the life is positive and at most 90 days; a credential is valid from `notBefore` and not at `expires` |
+| `revoked` | true or false; **a revoked credential is refused** |
+| `tlsFingerprint` | the SHA-256 of the client certificate of the connection, 64 lower-case hexadecimal characters: the transport is mutual TLS and the certificate of the connection must be the cited one |
+
+A receiver refuses a message when the credential is revoked, expired, not valid yet, has no scope, or does not belong to the certificate of the connection; when the `sender` is not the side of the credential; and when the type is outside its scopes. The scope never widens what the contract says: a credential of EH3D with the scope `state.cell` still cannot say the state of the cell. The token or the key of a credential never travels in a message or in this repository; the manifest only names where it lives.
+
+The reference exchange is a folder that holds each file under its SHA-256. It is copied to the other side by whoever carries it: no connection is opened.
+
+```bash
+python -I tools/bridge_exchange.py put FOLDER FILE ROLE MEDIATYPE
+python -I tools/bridge_exchange.py check FOLDER MESSAGE.json
+python -I tools/bridge_exchange.py get FOLDER MESSAGE.json ROLE OUT
+```
+
+A file is stored whole or not at all, the same content is stored once, `check` passes only when the message is valid and every file it cites is there and agrees, and `get` never writes a file that does not agree with its citation or overwrites one that exists.
+
 ## Conformance
 
 `contract/vectors.json` holds messages that are valid and messages that are not, each with the reason. A side conforms when it accepts every valid one and refuses every other one. `tools/bridge_contract.py` is a reference checker of the messages, for the vectors; it is not an adapter.
@@ -62,11 +87,17 @@ The receiver uses a file only when its size and its SHA-256 are the cited ones; 
 python -I tools/bridge_contract.py contract/vectors.json
 ```
 
-Today only that checker has judged the vectors: no program of HYDRA-UMC has.
+`contract/identity-vectors.json` does the same for the identities, and `tools/bridge_identity.py` is its reference checker:
+
+```bash
+python -I tools/bridge_identity.py contract/identity-vectors.json
+```
+
+Today only these checkers have judged the vectors: no program of HYDRA-UMC has.
 
 ## What is open
 
-* Whether HYDRA-UMC accepts this contract, and who owns the adapter on its side.
-* The manifest of the adapter for the connector hub (`adapter-manifest.proposed.json`): the hub only accepts an `ownerProject` of HYDRA-UMC or URTC, so either the hub accepts one of EH3D or the owner of the adapter is a repository of HYDRA-UMC.
-* The transport and the identities (HBRI-002).
+* That the code of HYDRA-UMC judges the vectors the same way: today only the checkers of this repository have.
+* The manifest of the adapter for the connector hub (`adapter-manifest.proposed.json`): it names EH3D-HYDRA-BRIDGE as the owner, and the hub only accepts an `ownerProject` of HYDRA-UMC or URTC, so the hub has to accept one of EH3D.
+* The transport itself (mutual TLS) and how a credential is issued, rotated and revoked: only the rules a receiver applies to a credential are written.
 * The format of the bill of materials and of the placement file inside their artifacts.

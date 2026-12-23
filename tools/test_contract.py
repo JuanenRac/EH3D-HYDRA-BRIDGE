@@ -3,7 +3,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-"""The proposed contract of the bridge: its vectors, its reference checker and the page that says it. Only the checker of this repository has judged
+"""The contract of the bridge: its vectors, its reference checker and the page that says it. Only the checker of this repository has judged
 the vectors; no program of HYDRA-UMC has."""
 from __future__ import annotations
 

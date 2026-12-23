@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **The identities of the two sides:** the section "Identities" of the contract says that each side has one service identity (`eh3d-adapter`, `hydra-adapter`) with a credential of at most 90 days, a scope of types, a revoked flag and the fingerprint of the client certificate of the connection. `tools/bridge_identity.py` is the reference checker and `contract/identity-vectors.json` holds 12 cases: a revoked, an expired, a not yet valid and a scope-less credential, another certificate, a type outside the scope, a side that sends what the other side sends, and a credential that lives too long are refused. No connection is opened and no certificate is checked.
+
+- **The state link is read only for EH3D, and a test says it:** `tools/test_state.py` checks that only HYDRA-UMC says the state of the cell, that nothing EH3D sends carries a field of the cell or of its emergency stop, that the emergency stop is a flag and never a text, and that a credential of EH3D cannot carry the state of the cell even with that scope.
+
+- **The manifest of the adapter reads the four links:** `docs/adapter-manifest.proposed.json` adds `assembly.result` and `state.cell` to its read capabilities, and a test keeps each capability a type of the contract; the connector hub of HYDRA-UMC still takes only an owner of HYDRA-UMC or URTC, so it does not accept it.
+
+- **Files are exchanged by hash through a folder:** `tools/bridge_exchange.py` stores a file under its SHA-256 (`put`), says whether a message is valid and every file it cites is there and right (`check`) and writes a cited file only when it agrees (`get`). Nothing carries the folder to the other side.
+
+- **The contract stays a proposal:** HYDRA-UMC has not accepted it. The register of requirements has 5 prototype rows (the identities and the state link are new) and 3 planned; the READMEs in eight languages, the status page and the tree of the repository follow; 23 new tests (116 in all).
+
 ### Changed
 
 - The requirement row of the project status in the eight READMEs gives the numbers of the register of requirements (implemented, prototype and planned).
