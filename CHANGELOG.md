@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.6] - Proposed identities and a read only state link
+
 ### Added
 
 - **The identities of the two sides:** the section "Identities" of the contract says that each side has one service identity (`eh3d-adapter`, `hydra-adapter`) with a credential of at most 90 days, a scope of types, a revoked flag and the fingerprint of the client certificate of the connection. `tools/bridge_identity.py` is the reference checker and `contract/identity-vectors.json` holds 12 cases: a revoked, an expired, a not yet valid and a scope-less credential, another certificate, a type outside the scope, a side that sends what the other side sends, and a credential that lives too long are refused. No connection is opened and no certificate is checked.
