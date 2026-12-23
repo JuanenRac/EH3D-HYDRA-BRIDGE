@@ -1,0 +1,199 @@
+{
+ "contract": "eh3d-hydra-bridge",
+ "version": "0.1",
+ "status": "proposed",
+ "cases": [
+  {
+   "name": "an EH3D credential in its life, with the scope of the type and the certificate of the connection",
+   "valid": true,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 1000100,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["assembly.request", "state.telemetry"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "a HYDRA-UMC credential says the state of the cell",
+   "valid": true,
+   "message": "the state of the cell",
+   "now": 1000100,
+   "fingerprint": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+   "credential": {
+    "identity": "hydra-adapter",
+    "side": "hydra",
+    "scopes": ["state.cell", "assembly.status"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+   }
+  },
+  {
+   "name": "a revoked credential",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 1000100,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": true,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "a credential at the very second it expires",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 2000000,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "a credential that is not valid yet",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 999999,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "a credential with no scope",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 1000100,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": [],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "a type that is outside the scope of the credential",
+   "valid": false,
+   "message": "telemetry of a machine",
+   "now": 1000100,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "another certificate than the one of the credential",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 1000100,
+   "fingerprint": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "a HYDRA-UMC credential cannot send what EH3D sends",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 1000100,
+   "fingerprint": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+   "credential": {
+    "identity": "hydra-adapter",
+    "side": "hydra",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+   }
+  },
+  {
+   "name": "an EH3D credential cannot say the state of the cell, even with the scope",
+   "valid": false,
+   "message": "the state of the cell",
+   "now": 1000100,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["state.cell"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "a credential that lives longer than 90 days",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 1000100,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "eh3d-adapter",
+    "side": "eh3d",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 9000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "an identity that is not the name of its side",
+   "valid": false,
+   "message": "an assembly request with its bill of materials and placement file",
+   "now": 1000100,
+   "fingerprint": "abababababababababababababababababababababababababababababababab",
+   "credential": {
+    "identity": "operator",
+    "side": "eh3d",
+    "scopes": ["assembly.request"],
+    "notBefore": 1000000,
+    "expires": 2000000,
+    "revoked": false,
+    "tlsFingerprint": "abababababababababababababababababababababababababababababababab"
+   }
+  }
+ ]
+}

@@ -12,20 +12,20 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | 🇮🇹 <b>Italiano</b> | <a href="README_deu.md">🇩🇪 Deutsch</a> | <a href="README_zho.md">🇨🇳 中文</a> | <a href="README_jpn.md">🇯🇵 日本語</a> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D-HYDRA-BRIDGE: pianificato come un adattatore tra EH3D e HYDRA-UMC che scambia dati tramite contratti versionati. Un contratto proposto; ancora nessun adattatore.
+### EH3D-HYDRA-BRIDGE: pianificato come un adattatore tra EH3D e HYDRA-UMC che scambia dati tramite contratti versionati. Un contratto proposto con le sue identità; ancora nessun adattatore.
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-93-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-116-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verifica di onestà - cosa funziona oggi:** nessun adattatore. EH3D-HYDRA-BRIDGE contiene un contratto **proposto** del ponte ([docs/CONTRACT.md](docs/CONTRACT.md)) che nessun ecosistema ha accettato, i suoi vettori di conformità, un verificatore di quei vettori e un manifesto proposto che l'hub dei connettori di HYDRA-UMC non accetta ancora. Nulla invia o riceve un messaggio, e nulla ha attraversato una rete.
+**Verifica di onestà - cosa funziona oggi:** nessun adattatore. EH3D-HYDRA-BRIDGE contiene il contratto 0.1 **proposto** del ponte ([docs/CONTRACT.md](docs/CONTRACT.md)) con le sue identità, i suoi vettori di conformità, due verificatori di quei vettori, uno scambio di file per hash tramite una cartella e un manifesto dell'adattatore che l'hub dei connettori di HYDRA-UMC non accetta ancora. HYDRA-UMC non ha accettato né eseguito nulla di tutto ciò. Nessun programma invia o riceve un messaggio, e nulla ha attraversato una rete.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.0.5` |
 | Maturità | Impalcatura |
-| Test | 93 |
+| Test | 116 |
 | Stack tecnologico | Markdown, Python 3.10+ |
 | Su hardware reale | Non ancora eseguito su hardware |
 
@@ -51,10 +51,10 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 
 | Area | Stato | Cosa significa qui |
 |---|---|---|
-| Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 93 test girano su un computer e passano. |
-| Test | 🟠 | 93 test: 80 della base del repository e 13 del contratto e del manifesto proposti. |
+| Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 116 test girano su un computer e passano. |
+| Test | 🟠 | 116 test: 80 della base del repository e 36 del contratto, delle identità, del collegamento di stato, dello scambio di file e del manifesto. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
-| Requisiti | 🟠 | Dei 11 requisiti, 3 sono implementati, 3 a livello di prototipo e 5 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
+| Requisiti | 🟠 | Dei 11 requisiti, 3 sono implementati, 5 a livello di prototipo e 3 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
 | Funzione pianificata | 🔴 | Non iniziata: non c'è un adattatore e nessuno dei quattro collegamenti funziona. |
 
 ## 🎯 Panoramica
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 Test
 
-Ci sono 93 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano: 80 della base e 13 del contratto proposto (i suoi vettori, il verificatore di riferimento, il manifesto). I vettori li ha giudicati solo il verificatore di questo repository.
+Ci sono 116 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano: 80 della base e 36 del contratto (i suoi vettori, il verificatore di riferimento, il manifesto), delle identità, del collegamento di stato e dello scambio di file. I vettori li hanno giudicati solo i verificatori di questo repository.
 
 ## 🏗️ Compilazione e rilascio
 
@@ -107,7 +107,7 @@ EH3D-HYDRA-BRIDGE/
 ├── docs/
 │   ├── architecture.json structure.json         i dati delle due immagini
 │   ├── SCOPE.md REQUIREMENTS.md                 l'ambito e il registro dei requisiti con il test di ciascuno
-│   ├── CONTRACT.md                              il contratto proposto del ponte
+│   ├── CONTRACT.md                              il contratto del ponte e le sue identità
 │   ├── adapter-manifest.proposed.json           il manifesto proposto dell'adattatore
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relazioni con altri repository e modello delle minacce
 │   ├── DECISIONS.md STATUS.md                   decisioni applicabili qui e stato onesto
@@ -154,7 +154,7 @@ Il README e i testi esistono in inglese, spagnolo, francese, italiano, tedesco, 
 * [Requisiti](docs/REQUIREMENTS.md): il registro delle capacità, lo stato di ciascuna e il test che la mostra.
 * [Stato](docs/STATUS.md): cosa esiste, cosa manca e cosa è ancora aperto.
 * [Non ancora](docs/NOT_YET.md): buone idee lasciate fuori da questa versione.
-* [Contratto](docs/CONTRACT.md): i messaggi proposti del ponte e i loro vettori di conformità.
+* [Contratto](docs/CONTRACT.md): i messaggi del ponte, le loro identità e i loro vettori di conformità.
 * [Regole per modificare il repository](AGENTS.md): le regole per chi modifica il repository.
 
 ## 🤝 Contribuire e comunità

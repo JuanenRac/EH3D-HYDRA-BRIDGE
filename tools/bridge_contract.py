@@ -4,7 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-"""The reference checker of the proposed contract of the bridge (docs/CONTRACT.md). It judges messages and the files they cite; it is not an adapter.
+"""The reference checker of the contract of the bridge (docs/CONTRACT.md). It judges messages and the files they cite; it is not an adapter.
 
     python -I tools/bridge_contract.py contract/vectors.json
 

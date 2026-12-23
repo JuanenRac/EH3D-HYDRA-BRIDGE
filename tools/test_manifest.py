@@ -12,6 +12,8 @@ import re
 import unittest
 from pathlib import Path
 
+import bridge_contract as bc
+
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "docs" / "adapter-manifest.proposed.json").read_text(encoding="utf-8"))
 SCHEMA = ROOT.parent / "HYDRA-UMC-CONNECTOR-HUB" / "schemas" / "adapter-manifest.v1.schema.json"
@@ -21,6 +23,12 @@ class ManifestTests(unittest.TestCase):
     def test_the_proposed_manifest_only_reads(self) -> None:
         self.assertTrue(MANIFEST["capabilities"])
         self.assertEqual({capability["mode"] for capability in MANIFEST["capabilities"]}, {"read"})
+
+    def test_every_capability_is_a_type_of_the_contract_named_once(self) -> None:
+        names = [capability["name"] for capability in MANIFEST["capabilities"]]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertLessEqual(set(names), set(bc.TYPES))
+        self.assertEqual(MANIFEST["protocol"], f"{bc.CONTRACT}/{bc.VERSION}")
 
     def test_it_holds_no_credential_only_where_one_would_be(self) -> None:
         self.assertRegex(MANIFEST["authenticationRef"], r"^env:[A-Z_][A-Z0-9_]*$")

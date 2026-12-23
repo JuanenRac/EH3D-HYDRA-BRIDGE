@@ -12,20 +12,20 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | 🇨🇳 <b>中文</b> | <a href="README_jpn.md">🇯🇵 日本語</a> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D-HYDRA-BRIDGE：计划作为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器。目前只有一份契约提案，还没有适配器。
+### EH3D-HYDRA-BRIDGE：计划作为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器。目前有一份契约提案及其身份，还没有适配器。
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-93-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-116-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**诚实性核对 - 今天真正能运行的内容：** 没有适配器。EH3D-HYDRA-BRIDGE 包含一份桥接契约的**提案**（[docs/CONTRACT.md](docs/CONTRACT.md)），两个生态系统都尚未接受；还有它的一致性向量、这些向量的检查器，以及一份 HYDRA-UMC 连接器中心尚不接受的清单提案。没有任何程序发送或接收消息，也从未经过网络。
+**诚实性核对 - 今天真正能运行的内容：** 没有适配器。EH3D-HYDRA-BRIDGE 包含桥接契约 0.1 的**提案**版本（[docs/CONTRACT.md](docs/CONTRACT.md)）及其身份、它的一致性向量、这些向量的两个检查器、通过文件夹按哈希交换文件的工具，以及一份 HYDRA-UMC 连接器中心尚不接受的适配器清单。HYDRA-UMC 尚未接受或运行其中任何内容。没有任何程序发送或接收消息，也从未经过网络。
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.0.5` |
 | 成熟度 | 脚手架 |
-| 测试 | 93 |
+| 测试 | 116 |
 | 技术栈 | Markdown, Python 3.10+ |
 | 真实硬件 | 尚未在硬件上运行 |
 
@@ -51,10 +51,10 @@ GPL-3.0-or-later - see LICENSE
 
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
-| 仓库检查 | 🟡 | 仓库检查、图片检查和 93 个测试在计算机上运行并通过。 |
-| 测试 | 🟠 | 93 个测试：仓库基础部分 80 个，契约与清单提案 13 个。 |
+| 仓库检查 | 🟡 | 仓库检查、图片检查和 116 个测试在计算机上运行并通过。 |
+| 测试 | 🟠 | 116 个测试：仓库基础部分 80 个，契约、身份、状态链路、文件交换与清单 36 个。 |
 | 真实硬件 | 🟠 | 没有在任何机床或电路板上运行过：这里没有任何内容在硬件上试过。 |
-| 需求 | 🟠 | 在 11 项需求中，3 项已实现，3 项处于原型阶段，5 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
+| 需求 | 🟠 | 在 11 项需求中，3 项已实现，5 项处于原型阶段，3 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
 | 计划的功能 | 🔴 | 未开始：没有适配器，四条链路都不能工作。 |
 
 ## 🎯 概述
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 测试
 
-共有 93 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），全部通过：基础部分 80 个，契约提案 13 个（向量、参考检查器、清单）。这些向量目前只经过本仓库检查器的判断。
+共有 116 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），全部通过：基础部分 80 个，契约（向量、参考检查器、清单）、身份、状态链路与文件交换 36 个。这些向量目前只经过本仓库检查器的判断。
 
 ## 🏗️ 构建与发布
 
@@ -107,7 +107,7 @@ EH3D-HYDRA-BRIDGE/
 ├── docs/
 │   ├── architecture.json structure.json         两张图的数据
 │   ├── SCOPE.md REQUIREMENTS.md                 范围，以及带有各项测试的需求登记表
-│   ├── CONTRACT.md                              桥接契约提案
+│   ├── CONTRACT.md                              桥接契约及其身份
 │   ├── adapter-manifest.proposed.json           适配器清单提案
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          与其他仓库的关系和威胁模型
 │   ├── DECISIONS.md STATUS.md                   适用的决策和如实的状态
@@ -154,7 +154,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 * [需求](docs/REQUIREMENTS.md)： 功能登记表、每项的状态以及证明它的测试。
 * [状态](docs/STATUS.md)： 已有的、缺少的和仍未决定的。
 * [暂不包含](docs/NOT_YET.md)： 本版本暂不包含的好想法。
-* [契约](docs/CONTRACT.md)： 桥接的消息提案及其一致性向量。
+* [契约](docs/CONTRACT.md)： 桥接的消息、其身份及其一致性向量。
 * [修改仓库的规则](AGENTS.md)： 修改本仓库的人需要遵守的规则。
 
 ## 🤝 参与贡献与社区

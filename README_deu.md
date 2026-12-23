@@ -12,20 +12,20 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | 🇩🇪 <b>Deutsch</b> | <a href="README_zho.md">🇨🇳 中文</a> | <a href="README_jpn.md">🇯🇵 日本語</a> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D-HYDRA-BRIDGE: geplant als ein Adapter zwischen EH3D und HYDRA-UMC, der Daten über versionierte Verträge austauscht. Ein vorgeschlagener Vertrag; noch kein Adapter.
+### EH3D-HYDRA-BRIDGE: geplant als ein Adapter zwischen EH3D und HYDRA-UMC, der Daten über versionierte Verträge austauscht. Ein vorgeschlagener Vertrag mit seinen Identitäten; noch kein Adapter.
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-93-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-116-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Ehrlichkeitscheck - was heute tatsächlich läuft:** kein Adapter. EH3D-HYDRA-BRIDGE enthält einen **vorgeschlagenen** Vertrag der Brücke ([docs/CONTRACT.md](docs/CONTRACT.md)), den keines der beiden Ökosysteme angenommen hat, seine Konformitätsvektoren, einen Prüfer für diese Vektoren und ein vorgeschlagenes Manifest, das der Connector-Hub von HYDRA-UMC noch nicht annimmt. Nichts sendet oder empfängt eine Nachricht, und nichts ging je über ein Netz.
+**Ehrlichkeitscheck - was heute tatsächlich läuft:** kein Adapter. EH3D-HYDRA-BRIDGE enthält den **vorgeschlagenen** Vertrag 0.1 der Brücke ([docs/CONTRACT.md](docs/CONTRACT.md)) mit seinen Identitäten, seine Konformitätsvektoren, zwei Prüfer für diese Vektoren, einen Dateiaustausch per Hash über einen Ordner und ein Manifest des Adapters, das der Connector-Hub von HYDRA-UMC noch nicht annimmt. HYDRA-UMC hat nichts davon angenommen oder ausgeführt. Kein Programm sendet oder empfängt eine Nachricht, und nichts ging je über ein Netz.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.0.5` |
 | Reifegrad | Gerüst |
-| Tests | 93 |
+| Tests | 116 |
 | Technologie-Stack | Markdown, Python 3.10+ |
 | Auf echter Hardware | Noch nicht auf Hardware ausgeführt |
 
@@ -51,10 +51,10 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
-| Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 93 Tests laufen auf einem Rechner und bestehen. |
-| Tests | 🟠 | 93 Tests: 80 der Basis des Repositorys und 13 für den vorgeschlagenen Vertrag und das Manifest. |
+| Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 116 Tests laufen auf einem Rechner und bestehen. |
+| Tests | 🟠 | 116 Tests: 80 der Basis des Repositorys und 36 für den Vertrag, die Identitäten, die Zustandsverbindung, den Dateiaustausch und das Manifest. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
-| Anforderungen | 🟠 | Von den 11 Anforderungen sind 3 umgesetzt, 3 im Prototyp und 5 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
+| Anforderungen | 🟠 | Von den 11 Anforderungen sind 3 umgesetzt, 5 im Prototyp und 3 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 | Geplante Funktion | 🔴 | Nicht begonnen: Es gibt keinen Adapter, und keine der vier Verbindungen funktioniert. |
 
 ## 🎯 Überblick
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 Tests
 
-Es gibt 93 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen: 80 der Basis und 13 für den vorgeschlagenen Vertrag (seine Vektoren, der Referenzprüfer, das Manifest). Die Vektoren hat bisher nur der Prüfer dieses Repositorys beurteilt.
+Es gibt 116 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen: 80 der Basis und 36 für den Vertrag (seine Vektoren, der Referenzprüfer, das Manifest), die Identitäten, die Zustandsverbindung und den Dateiaustausch. Die Vektoren haben bisher nur die Prüfer dieses Repositorys beurteilt.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -107,7 +107,7 @@ EH3D-HYDRA-BRIDGE/
 ├── docs/
 │   ├── architecture.json structure.json         die Daten der beiden Bilder
 │   ├── SCOPE.md REQUIREMENTS.md                 der Umfang und das Anforderungsregister mit dem Test jeder Anforderung
-│   ├── CONTRACT.md                              der vorgeschlagene Vertrag der Brücke
+│   ├── CONTRACT.md                              der Vertrag der Brücke und seine Identitäten
 │   ├── adapter-manifest.proposed.json           das vorgeschlagene Manifest des Adapters
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          Beziehungen zu anderen Repositories und Bedrohungsmodell
 │   ├── DECISIONS.md STATUS.md                   hier geltende Entscheidungen und ehrlicher Status
@@ -154,7 +154,7 @@ README und Texte gibt es auf Englisch, Spanisch, Französisch, Italienisch, Deut
 * [Anforderungen](docs/REQUIREMENTS.md): das Register der Fähigkeiten, der Stand jeder einzelnen und der Test, der sie zeigt.
 * [Stand](docs/STATUS.md): was es gibt, was fehlt und was noch offen ist.
 * [Noch nicht](docs/NOT_YET.md): gute Ideen, die in dieser Version fehlen.
-* [Vertrag](docs/CONTRACT.md): die vorgeschlagenen Nachrichten der Brücke und ihre Konformitätsvektoren.
+* [Vertrag](docs/CONTRACT.md): die Nachrichten der Brücke, ihre Identitäten und ihre Konformitätsvektoren.
 * [Regeln für Änderungen am Repository](AGENTS.md): die Regeln für alle, die das Repository ändern.
 
 ## 🤝 Mitwirken und Community

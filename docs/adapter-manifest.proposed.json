@@ -44,7 +44,15 @@
       "mode": "read"
     },
     {
+      "name": "assembly.result",
+      "mode": "read"
+    },
+    {
       "name": "vision.result",
+      "mode": "read"
+    },
+    {
+      "name": "state.cell",
       "mode": "read"
     }
   ]
