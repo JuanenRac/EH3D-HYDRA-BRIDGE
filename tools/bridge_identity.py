@@ -9,7 +9,7 @@ open a connection, check a certificate chain or store a secret: it is not an ada
 
     python -I tools/bridge_identity.py contract/identity-vectors.json
 
-Exit code: 0 when every vector is judged as it says, 1 when one is not, 64 for a wrong use.
+Exit code: 0 when every vector is judged as it says, 1 when one is not, 2 for a wrong use.
 """
 from __future__ import annotations
 
@@ -87,12 +87,12 @@ def judge(identity_vectors: dict, vectors: dict) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) == 1 and argv[0] in ("-h", "--help"):
+    if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
-    if len(argv) != 1:
+    if len(argv) != 1 or argv[0].startswith("-"):
         print("usage: bridge_identity.py IDENTITY_VECTORS.json", file=sys.stderr)
-        return 64
+        return 2
     here = Path(__file__).resolve().parent.parent
     try:
         identity_vectors = json.loads(Path(argv[0]).read_text(encoding="utf-8"))

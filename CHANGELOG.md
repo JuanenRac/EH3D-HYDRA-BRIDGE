@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The three reference checkers end a wrong use with 2, the code of the suite (fix, changes exit codes).** They ended with 64, an unknown option given to `bridge_contract.py` or `bridge_identity.py` was read as a file and ended with 1, and `--help` after a command of `bridge_exchange.py` was refused.
+
 ### Changed
 
 - **The contract 0.1 is accepted, and the adapter belongs to EH3D:** `docs/CONTRACT.md`, the two vector files, the register of requirements, the scope, the status page and the READMEs in eight languages say `accepted` instead of `proposed`; the messages do not change, and a change of them is a new version of the contract with new vectors. No program of HYDRA-UMC has run it and the connector hub does not accept the manifest of the adapter yet.
