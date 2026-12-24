@@ -1,7 +1,7 @@
 {
  "contract": "eh3d-hydra-bridge",
  "version": "0.1",
- "status": "proposed",
+ "status": "accepted",
  "cases": [
   {
    "name": "an EH3D credential in its life, with the scope of the type and the certificate of the connection",

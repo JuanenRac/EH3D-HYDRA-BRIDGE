@@ -12,7 +12,7 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | 🇨🇳 <b>中文</b> | <a href="README_jpn.md">🇯🇵 日本語</a> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D-HYDRA-BRIDGE：计划作为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器。目前有一份契约提案及其身份，还没有适配器。
+### EH3D-HYDRA-BRIDGE：计划作为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器。目前有一份已接受的契约及其身份，还没有适配器。
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**诚实性核对 - 今天真正能运行的内容：** 没有适配器。EH3D-HYDRA-BRIDGE 包含桥接契约 0.1 的**提案**版本（[docs/CONTRACT.md](docs/CONTRACT.md)）及其身份、它的一致性向量、这些向量的两个检查器、通过文件夹按哈希交换文件的工具，以及一份 HYDRA-UMC 连接器中心尚不接受的适配器清单。HYDRA-UMC 尚未接受或运行其中任何内容。没有任何程序发送或接收消息，也从未经过网络。
+**诚实性核对 - 今天真正能运行的内容：** 没有适配器。EH3D-HYDRA-BRIDGE 包含桥接契约 0.1 的**已接受**版本（[docs/CONTRACT.md](docs/CONTRACT.md)）及其身份、它的一致性向量、这些向量的两个检查器、通过文件夹按哈希交换文件的工具，以及一份 HYDRA-UMC 连接器中心尚不接受的适配器清单。HYDRA-UMC 尚未运行其中任何内容。没有任何程序发送或接收消息，也从未经过网络。
 
 ---
 
@@ -59,7 +59,7 @@ GPL-3.0-or-later - see LICENSE
 
 ## 🎯 概述
 
-* **计划中：** EH3D-HYDRA-BRIDGE 的目标是成为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器，位于独立仓库，与 EH3D-SERVER 通信，对应 HYDRA-UMC 的 BRIDGE-* 适配器。现有内容是契约提案：四条链路的八种消息类型，其中没有任何一种能指挥机器，文件以其 SHA-256 引用。
+* **计划中：** EH3D-HYDRA-BRIDGE 的目标是成为通过带版本的契约在 EH3D 与 HYDRA-UMC 之间交换数据的适配器，位于独立仓库，与 EH3D-SERVER 通信，对应 HYDRA-UMC 的 BRIDGE-* 适配器。现有内容是已接受的契约：四条链路的八种消息类型，其中没有任何一种能指挥机器，文件以其 SHA-256 引用。
 
 ## 🧩 在 EH3D 中的角色
 
@@ -131,7 +131,7 @@ EH3D-HYDRA-BRIDGE/
 
 **目前已知的限制**
 
-* 没有适配器。契约只是尚无人接受的提案，清单中的所有者是 HYDRA-UMC 连接器中心不接受的。
+* 没有适配器。契约已被接受，但还没有任何 HYDRA-UMC 程序运行过它，清单中的所有者是 HYDRA-UMC 连接器中心不接受的。
 
 **下一步**
 

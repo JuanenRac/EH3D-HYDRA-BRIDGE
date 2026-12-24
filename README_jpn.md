@@ -12,7 +12,7 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | <a href="README_zho.md">🇨🇳 中文</a> | 🇯🇵 <b>日本語</b> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D-HYDRA-BRIDGE：バージョン管理された契約を通じてデータを交換する、EH3D と HYDRA-UMC の間のアダプターとして計画中。契約とそのアイデンティティは提案段階で、アダプターはまだありません。
+### EH3D-HYDRA-BRIDGE：バージョン管理された契約を通じてデータを交換する、EH3D と HYDRA-UMC の間のアダプターとして計画中。契約とそのアイデンティティは承認済みですが、アダプターはまだありません。
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**正直さの確認 - 今日実際に動くもの：** アダプターはありません。EH3D-HYDRA-BRIDGE にあるのは、**提案段階**のブリッジ契約 0.1（[docs/CONTRACT.md](docs/CONTRACT.md)）とそのアイデンティティ、その適合性ベクトル、ベクトルの検査ツール 2 つ、フォルダを使ったハッシュによるファイル交換、そして HYDRA-UMC のコネクターハブがまだ受け付けないアダプターのマニフェストです。HYDRA-UMC はこれらを承認も実行もしていません。メッセージを送受信するプログラムはなく、ネットワークを通ったこともありません。
+**正直さの確認 - 今日実際に動くもの：** アダプターはありません。EH3D-HYDRA-BRIDGE にあるのは、**承認済み**のブリッジ契約 0.1（[docs/CONTRACT.md](docs/CONTRACT.md)）とそのアイデンティティ、その適合性ベクトル、ベクトルの検査ツール 2 つ、フォルダを使ったハッシュによるファイル交換、そして HYDRA-UMC のコネクターハブがまだ受け付けないアダプターのマニフェストです。HYDRA-UMC はこれらを何も実行していません。メッセージを送受信するプログラムはなく、ネットワークを通ったこともありません。
 
 ---
 
@@ -59,7 +59,7 @@ GPL-3.0-or-later - see LICENSE
 
 ## 🎯 概要
 
-* **計画中：** EH3D-HYDRA-BRIDGE は、バージョン管理された契約を通じてデータを交換する EH3D と HYDRA-UMC の間のアダプターを目指し、独立したリポジトリで EH3D-SERVER と通信します（HYDRA-UMC の BRIDGE-* アダプターに対応）。現在あるのは契約の提案です。4 つの連携に対する 8 種類のメッセージで、機械を操作できるものは一つもなく、ファイルは SHA-256 で参照します。
+* **計画中：** EH3D-HYDRA-BRIDGE は、バージョン管理された契約を通じてデータを交換する EH3D と HYDRA-UMC の間のアダプターを目指し、独立したリポジトリで EH3D-SERVER と通信します（HYDRA-UMC の BRIDGE-* アダプターに対応）。現在あるのは承認済みの契約です。4 つの連携に対する 8 種類のメッセージで、機械を操作できるものは一つもなく、ファイルは SHA-256 で参照します。
 
 ## 🧩 EH3D での役割
 
@@ -131,7 +131,7 @@ EH3D-HYDRA-BRIDGE/
 
 **現時点で分かっている制限**
 
-* アダプターはありません。契約はまだ誰も承認していない提案で、マニフェストの所有者は HYDRA-UMC のコネクターハブが受け付けないものです。
+* アダプターはありません。契約は承認済みですが HYDRA-UMC のプログラムはまだ実行しておらず、マニフェストの所有者は HYDRA-UMC のコネクターハブが受け付けないものです。
 
 **次のステップ**
 
