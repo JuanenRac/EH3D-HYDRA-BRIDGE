@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** ningún adaptador. EH3D-HYDRA-BRIDGE contiene el contrato 0.1 **aceptado** del puente ([docs/CONTRACT.md](docs/CONTRACT.md)) con sus identidades, sus vectores de conformidad, dos comprobadores de esos vectores, un intercambio de ficheros por hash mediante una carpeta y un manifiesto del adaptador que el concentrador de conectores de HYDRA-UMC aún no acepta. HYDRA-UMC no ha ejecutado nada de esto. Ningún programa envía ni recibe un mensaje, y nada ha cruzado una red.
+**Comprobación de honestidad - lo que se ejecuta hoy:** ningún adaptador. EH3D-HYDRA-BRIDGE contiene el contrato 0.1 **aceptado** del puente ([docs/CONTRACT.md](docs/CONTRACT.md)) con sus identidades, sus vectores de conformidad, dos comprobadores de esos vectores, un intercambio de archivos por hash mediante una carpeta y un manifiesto del adaptador que el concentrador de conectores de HYDRA-UMC aún no acepta. HYDRA-UMC no ha ejecutado nada de esto. Ningún programa envía ni recibe un mensaje, y nada ha cruzado una red.
 
 ---
 
@@ -52,14 +52,14 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 116 pruebas se ejecutan en un ordenador y pasan. |
-| Pruebas | 🟠 | 116 pruebas: 80 de la base del repositorio y 36 del contrato, las identidades, el enlace de estado, el intercambio de ficheros y el manifiesto. |
+| Pruebas | 🟠 | 116 pruebas: 80 de la base del repositorio y 36 del contrato, las identidades, el enlace de estado, el intercambio de archivos y el manifiesto. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Requisitos | 🟠 | De los 11 requisitos, 3 están implementados, 5 en prototipo y 3 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 | Función planificada | 🔴 | Sin empezar: no hay adaptador y ninguno de los cuatro enlaces funciona. |
 
 ## 🎯 Resumen
 
-* **Planificado:** EH3D-HYDRA-BRIDGE pretende ser un adaptador entre EH3D y HYDRA-UMC que intercambia datos mediante contratos versionados, en su propio repositorio, hablando con EH3D-SERVER, gemelo de los adaptadores BRIDGE-* de HYDRA-UMC. Lo que existe es el contrato aceptado: ocho tipos de mensaje para los cuatro enlaces, ninguno capaz de mandar una máquina, con los ficheros citados por su SHA-256.
+* **Planificado:** EH3D-HYDRA-BRIDGE pretende ser un adaptador entre EH3D y HYDRA-UMC que intercambia datos mediante contratos versionados, en su propio repositorio, hablando con EH3D-SERVER, gemelo de los adaptadores BRIDGE-* de HYDRA-UMC. Lo que existe es el contrato aceptado: ocho tipos de mensaje para los cuatro enlaces, ninguno capaz de mandar una máquina, con los archivos citados por su SHA-256.
 
 ## 🧩 Papel en EH3D
 
@@ -87,11 +87,11 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 Pruebas
 
-Hay 116 pruebas (`python -I -m unittest discover -s tools -p "test_*.py"`), y pasan: 80 de la base y 36 del contrato (sus vectores, el comprobador de referencia, el manifiesto), de las identidades, del enlace de estado y del intercambio de ficheros. Los vectores solo los han juzgado los comprobadores de este repositorio.
+Hay 116 pruebas (`python -I -m unittest discover -s tools -p "test_*.py"`), y pasan: 80 de la base y 36 del contrato (sus vectores, el comprobador de referencia, el manifiesto), de las identidades, del enlace de estado y del intercambio de archivos. Los vectores solo los han juzgado los comprobadores de este repositorio.
 
 ## 🏗️ Compilación y publicación
 
-La versión vive en el fichero `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). No hay nada que compilar; las versiones se publican en GitHub.
+La versión vive en el archivo `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). No hay nada que compilar; las versiones se publican en GitHub.
 
 ## 📂 Estructura del repositorio
 
