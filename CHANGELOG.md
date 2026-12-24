@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **One word for one thing in the translations:** Spanish says "archivo" (it said "fichero" in places); Chinese says "机器" for the machine. The term the suite already used most was taken; no native speaker reviewed it.
 - **The contract 0.1 is accepted, and the adapter belongs to EH3D:** `docs/CONTRACT.md`, the two vector files, the register of requirements, the scope, the status page and the READMEs in eight languages say `accepted` instead of `proposed`; the messages do not change, and a change of them is a new version of the contract with new vectors. No program of HYDRA-UMC has run it and the connector hub does not accept the manifest of the adapter yet.
 
 ## [0.0.6] - Proposed identities and a read only state link
