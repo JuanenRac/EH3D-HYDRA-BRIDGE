@@ -1,6 +1,6 @@
 # EH3D-HYDRA-BRIDGE: the contract of the bridge
 
-Status: **proposed, version 0.1**. HYDRA-UMC has not accepted it, no adapter sends or receives these messages and nothing here has crossed a network. It is written so that both sides can discuss something exact. The manifest proposes that the adapter belongs to EH3D (this repository). While it is proposed it may change in any way.
+Status: **accepted, version 0.1**. The owner of the suite accepted it, and the adapter is owned by EH3D (this repository). No adapter sends or receives these messages yet and nothing here has crossed a network. A change of the messages is a new version of the contract with new vectors, never an edit of 0.1.
 
 ## What it is for
 
@@ -98,6 +98,6 @@ Today only these checkers have judged the vectors: no program of HYDRA-UMC has.
 ## What is open
 
 * That the code of HYDRA-UMC judges the vectors the same way: today only the checkers of this repository have.
-* The manifest of the adapter for the connector hub (`adapter-manifest.proposed.json`): it names EH3D-HYDRA-BRIDGE as the owner, and the hub only accepts an `ownerProject` of HYDRA-UMC or URTC, so the hub has to accept one of EH3D.
+* The manifest of the adapter for the connector hub (`adapter-manifest.proposed.json`): the adapter is owned by EH3D-HYDRA-BRIDGE, and the hub only accepts an `ownerProject` of HYDRA-UMC or URTC, so the hub has to accept one of EH3D.
 * The transport itself (mutual TLS) and how a credential is issued, rotated and revoked: only the rules a receiver applies to a credential are written.
 * The format of the bill of materials and of the placement file inside their artifacts.

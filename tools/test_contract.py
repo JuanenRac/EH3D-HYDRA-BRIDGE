@@ -35,9 +35,9 @@ class ContractTests(unittest.TestCase):
     def test_the_page_lists_exactly_the_types_of_the_checker(self) -> None:
         listed = set(re.findall(r"^\| `([a-z]+\.[a-z]+)` \|", PAGE, re.M))
         self.assertEqual(listed, set(bc.TYPES))
-        self.assertIn("**proposed, version %s**" % bc.VERSION, PAGE)
+        self.assertIn("**accepted, version %s**" % bc.VERSION, PAGE)
         self.assertEqual(VECTORS["version"], bc.VERSION)
-        self.assertEqual(VECTORS["status"], "proposed")
+        self.assertEqual(VECTORS["status"], "accepted")
 
     def test_no_type_commands_a_machine(self) -> None:
         for kind, (_senders, fields, _roles) in bc.TYPES.items():

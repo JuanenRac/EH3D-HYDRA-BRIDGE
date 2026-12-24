@@ -12,7 +12,7 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | <a href="README_zho.md">🇨🇳 中文</a> | <a href="README_jpn.md">🇯🇵 日本語</a> | 🇵🇹 <b>Português</b></p>
 
-### EH3D-HYDRA-BRIDGE: planeado como um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados. Um contrato proposto com as suas identidades; ainda sem adaptador.
+### EH3D-HYDRA-BRIDGE: planeado como um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados. Um contrato aceite com as suas identidades; ainda sem adaptador.
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Verificação de honestidade - o que funciona hoje:** nenhum adaptador. O EH3D-HYDRA-BRIDGE contém o contrato 0.1 **proposto** da ponte ([docs/CONTRACT.md](docs/CONTRACT.md)) com as suas identidades, os seus vetores de conformidade, dois verificadores desses vetores, uma troca de ficheiros por hash através de uma pasta e um manifesto do adaptador que o concentrador de conectores do HYDRA-UMC ainda não aceita. O HYDRA-UMC não aceitou nem executou nada disto. Nenhum programa envia nem recebe uma mensagem, e nada atravessou uma rede.
+**Verificação de honestidade - o que funciona hoje:** nenhum adaptador. O EH3D-HYDRA-BRIDGE contém o contrato 0.1 **aceite** da ponte ([docs/CONTRACT.md](docs/CONTRACT.md)) com as suas identidades, os seus vetores de conformidade, dois verificadores desses vetores, uma troca de ficheiros por hash através de uma pasta e um manifesto do adaptador que o concentrador de conectores do HYDRA-UMC ainda não aceita. O HYDRA-UMC não executou nada disto. Nenhum programa envia nem recebe uma mensagem, e nada atravessou uma rede.
 
 ---
 
@@ -59,7 +59,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 
 ## 🎯 Visão geral
 
-* **Planeado:** o EH3D-HYDRA-BRIDGE pretende ser um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados, num repositório próprio, a comunicar com o EH3D-SERVER, par dos adaptadores BRIDGE-* do HYDRA-UMC. O que existe é a proposta do contrato: oito tipos de mensagem para as quatro ligações, nenhum capaz de comandar uma máquina, com os ficheiros citados pelo seu SHA-256.
+* **Planeado:** o EH3D-HYDRA-BRIDGE pretende ser um adaptador entre o EH3D e o HYDRA-UMC que troca dados através de contratos versionados, num repositório próprio, a comunicar com o EH3D-SERVER, par dos adaptadores BRIDGE-* do HYDRA-UMC. O que existe é o contrato aceite: oito tipos de mensagem para as quatro ligações, nenhum capaz de comandar uma máquina, com os ficheiros citados pelo seu SHA-256.
 
 ## 🧩 Papel no EH3D
 
@@ -131,7 +131,7 @@ EH3D-HYDRA-BRIDGE/
 
 **Limites conhecidos hoje**
 
-* Não há adaptador. O contrato é uma proposta que ninguém aceitou, e o manifesto tem um proprietário que o concentrador de conectores do HYDRA-UMC não admite.
+* Não há adaptador. O contrato está aceite, mas nenhum programa do HYDRA-UMC o executou, e o manifesto tem um proprietário que o concentrador de conectores do HYDRA-UMC não admite.
 
 **A seguir**
 

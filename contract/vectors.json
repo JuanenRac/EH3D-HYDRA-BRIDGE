@@ -1,7 +1,7 @@
 {
  "contract": "eh3d-hydra-bridge",
  "version": "0.1",
- "status": "proposed",
+ "status": "accepted",
  "messages": [
   {
    "name": "an assembly request with its bill of materials and placement file",

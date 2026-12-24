@@ -2,7 +2,7 @@
 
 ## Current state
 
-EH3D-HYDRA-BRIDGE is planned. It holds the base that every repository of the suite carries (manifest, README files in eight languages, changelog, CI, shared checks), the written scope, requirements, dependencies, threat model and decisions, and tests that keep the register of requirements and the status page in step. It also holds the proposed contract 0.1 of the bridge (`CONTRACT.md`) with its conformance vectors, the identities of the two sides, the checkers of both, an exchange of files by hash through a folder, and a manifest of the adapter that the connector hub does not accept yet. There is no adapter, nothing has been run on a machine, and no capability of the bridge is complete.
+EH3D-HYDRA-BRIDGE is planned. It holds the base that every repository of the suite carries (manifest, README files in eight languages, changelog, CI, shared checks), the written scope, requirements, dependencies, threat model and decisions, and tests that keep the register of requirements and the status page in step. It also holds the accepted contract 0.1 of the bridge (`CONTRACT.md`) with its conformance vectors, the identities of the two sides, the checkers of both, an exchange of files by hash through a folder, and a manifest of the adapter that the connector hub does not accept yet. There is no adapter, nothing has been run on a machine, and no capability of the bridge is complete.
 
 ## Capabilities
 
@@ -10,8 +10,8 @@ The official state of each capability is in `REQUIREMENTS.md`. The register has 
 
 ## Open questions
 
-* Whether HYDRA-UMC accepts the proposed contract and judges its vectors the same way: only the checkers of this repository have.
-* The connector hub takes only an owner of HYDRA-UMC or URTC in a manifest, and this one names EH3D: the hub has to accept an owner of EH3D.
+* Whether the code of HYDRA-UMC judges the vectors of the accepted contract the same way: only the checkers of this repository have.
+* The connector hub takes only an owner of HYDRA-UMC or URTC in a manifest, and the adapter is owned by EH3D: the hub has to accept an owner of EH3D.
 * Exact capabilities of the HYDRA-UMC SDK and bridges to reuse.
 
 ## What it needs from other repositories
