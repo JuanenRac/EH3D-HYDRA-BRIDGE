@@ -11,7 +11,7 @@ SHA-256. A person or a program copies the folder to the other side; nothing here
     python -I tools/bridge_exchange.py check FOLDER MESSAGE.json          say whether the message is valid and every file it cites is there and right
     python -I tools/bridge_exchange.py get FOLDER MESSAGE.json ROLE OUT   write the file of that role of the message to OUT, which must not exist
 
-Exit code: 0 done, 1 refused (with the reason), 64 for a wrong use.
+Exit code: 0 done, 1 refused (with the reason), 2 for a wrong use.
 """
 from __future__ import annotations
 
@@ -113,13 +113,13 @@ def check_files(folder: Path, message: dict) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) == 1 and argv[0] in ("-h", "--help"):
+    if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
     wanted = {"put": 5, "check": 3, "get": 5}
     if not argv or wanted.get(argv[0]) != len(argv):
         print("usage: bridge_exchange.py put FOLDER FILE ROLE MEDIATYPE | check FOLDER MESSAGE | get FOLDER MESSAGE ROLE OUT", file=sys.stderr)
-        return 64
+        return 2
     folder = Path(argv[1])
     try:
         if argv[0] == "put":

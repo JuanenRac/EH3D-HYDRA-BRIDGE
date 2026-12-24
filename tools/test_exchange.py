@@ -127,8 +127,9 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(quiet(["get", str(self.folder), str(sent), "image", str(self.work / "none")]), 1)
         self.assertEqual(quiet(["check", str(self.folder), str(self.source("bad.json", b"{}"))]), 1)
         self.assertEqual(quiet(["check", str(self.work / "nothing"), str(sent)]), 1)
-        self.assertEqual(quiet([]), 64)
-        self.assertEqual(quiet(["put", str(self.folder)]), 64)
+        self.assertEqual(quiet([]), 2)
+        self.assertEqual(quiet(["put", "--help"]), 0)
+        self.assertEqual(quiet(["put", str(self.folder)]), 2)
 
 
 if __name__ == "__main__":

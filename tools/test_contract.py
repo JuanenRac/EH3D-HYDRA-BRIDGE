@@ -73,7 +73,8 @@ class ContractTests(unittest.TestCase):
                     self.assertTrue(problem is None or isinstance(problem, str))
 
     def test_the_command_says_64_for_a_wrong_use_and_0_for_the_vectors(self) -> None:
-        self.assertEqual(bc.main([]), 64)
+        self.assertEqual(bc.main([]), 2)
+        self.assertEqual(bc.main(["--bogus"]), 2)
         self.assertEqual(bc.main(["--help"]), 0)
         self.assertEqual(bc.main([str(ROOT / "contract" / "vectors.json")]), 0)
         self.assertEqual(bc.main([str(ROOT / "contract" / "nothing.json")]), 1)
