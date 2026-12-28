@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - Fixes and improvements
+
 ### Fixed
 
 - **The three reference checkers end a wrong use with 2, the code of the suite (fix, changes exit codes).** They ended with 64, an unknown option given to `bridge_contract.py` or `bridge_identity.py` was read as a file and ended with 1, and `--help` after a command of `bridge_exchange.py` was refused.
