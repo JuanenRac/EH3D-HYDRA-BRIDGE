@@ -22,5 +22,5 @@ The official state of each capability is in `REQUIREMENTS.md`. The register has 
 
 ## Known technical debt and omitted tests
 
-* 116 tests: 80 of the base (the 3 of the repository, the 3 that keep the documents in step, the 9 that keep this register true and the 65 of the shared tools), 14 of the contract and manifest, 9 of the identities, 4 of the state link and 9 of the exchange of files.
+* 117 tests: 80 of the base (the 3 of the repository, the 3 that keep the documents in step, the 9 that keep this register true and the 65 of the shared tools), 14 of the contract and manifest, 9 of the identities, 4 of the state link and 9 of the exchange of files.
 * The assembly, vision and twin links and the transport are `planned`; each of those rows names the test that will show it.

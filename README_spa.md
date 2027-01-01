@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-116-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-117-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.0.7` |
 | Madurez | Andamiaje |
-| Pruebas | 116 |
+| Pruebas | 117 |
 | Pila tecnológica | Markdown, Python 3.10+ |
 | En hardware real | Aún no se ha ejecutado en hardware |
 
@@ -51,8 +51,8 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 
 | Área | Estado | Qué significa aquí |
 |---|---|---|
-| Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 116 pruebas se ejecutan en un ordenador y pasan. |
-| Pruebas | 🟠 | 116 pruebas: 80 de la base del repositorio y 36 del contrato, las identidades, el enlace de estado, el intercambio de archivos y el manifiesto. |
+| Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 117 pruebas se ejecutan en un ordenador y pasan. |
+| Pruebas | 🟠 | 117 pruebas: 80 de la base del repositorio y 36 del contrato, las identidades, el enlace de estado, el intercambio de archivos y el manifiesto. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Requisitos | 🟠 | De los 11 requisitos, 3 están implementados, 5 en prototipo y 3 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 | Función planificada | 🔴 | Sin empezar: no hay adaptador y ninguno de los cuatro enlaces funciona. |
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 Pruebas
 
-Hay 116 pruebas (`python -I -m unittest discover -s tools -p "test_*.py"`), y pasan: 80 de la base y 36 del contrato (sus vectores, el comprobador de referencia, el manifiesto), de las identidades, del enlace de estado y del intercambio de archivos. Los vectores solo los han juzgado los comprobadores de este repositorio.
+Hay 117 pruebas (`python -I -m unittest discover -s tools -p "test_*.py"`), y pasan: 80 de la base y 36 del contrato (sus vectores, el comprobador de referencia, el manifiesto), de las identidades, del enlace de estado y del intercambio de archivos. Los vectores solo los han juzgado los comprobadores de este repositorio.
 
 ## 🏗️ Compilación y publicación
 

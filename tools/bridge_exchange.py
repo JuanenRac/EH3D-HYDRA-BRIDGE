@@ -22,6 +22,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # `python -I` leaves the folder of the script out
 import bridge_contract as contract
 
 _CHUNK = 1 << 20

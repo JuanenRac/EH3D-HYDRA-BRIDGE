@@ -18,6 +18,7 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # `python -I` leaves the folder of the script out
 import bridge_contract as contract
 
 # the longest life of a credential, in seconds (90 days); a longer one is refused so that a forgotten credential ends by itself
