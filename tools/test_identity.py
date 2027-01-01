@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import copy
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -81,6 +83,13 @@ class IdentityTests(unittest.TestCase):
         del item["scopes"]
         self.assertIsNotNone(bi.check_credential(item, good["now"], good["fingerprint"]))
         self.assertIsNotNone(bi.check_credential("a text", good["now"], good["fingerprint"]))
+
+    def test_the_documented_commands_start_in_isolated_mode(self) -> None:
+        # `-I` leaves the folder of the script out of the module path, which `main()` called from a test never shows.
+        for arguments, code in ((["tools/bridge_identity.py", "contract/identity-vectors.json"], 0), (["tools/bridge_exchange.py"], 2)):
+            done = subprocess.run([sys.executable, "-I", "-B", *arguments], cwd=ROOT, capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, code, done.stdout + done.stderr)
+            self.assertNotIn("ModuleNotFoundError", done.stderr)
 
     def test_an_invalid_message_is_refused_even_with_a_good_credential(self) -> None:
         good = case("in its life")

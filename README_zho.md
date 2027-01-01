@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-116-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-117-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.0.7` |
 | 成熟度 | 脚手架 |
-| 测试 | 116 |
+| 测试 | 117 |
 | 技术栈 | Markdown, Python 3.10+ |
 | 真实硬件 | 尚未在硬件上运行 |
 
@@ -51,8 +51,8 @@ GPL-3.0-or-later - see LICENSE
 
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
-| 仓库检查 | 🟡 | 仓库检查、图片检查和 116 个测试在计算机上运行并通过。 |
-| 测试 | 🟠 | 116 个测试：仓库基础部分 80 个，契约、身份、状态链路、文件交换与清单 36 个。 |
+| 仓库检查 | 🟡 | 仓库检查、图片检查和 117 个测试在计算机上运行并通过。 |
+| 测试 | 🟠 | 117 个测试：仓库基础部分 80 个，契约、身份、状态链路、文件交换与清单 36 个。 |
 | 真实硬件 | 🟠 | 没有在任何机器或电路板上运行过：这里没有任何内容在硬件上试过。 |
 | 需求 | 🟠 | 在 11 项需求中，3 项已实现，5 项处于原型阶段，3 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
 | 计划的功能 | 🔴 | 未开始：没有适配器，四条链路都不能工作。 |
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 测试
 
-共有 116 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），全部通过：基础部分 80 个，契约（向量、参考检查器、清单）、身份、状态链路与文件交换 36 个。这些向量目前只经过本仓库检查器的判断。
+共有 117 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），全部通过：基础部分 80 个，契约（向量、参考检查器、清单）、身份、状态链路与文件交换 36 个。这些向量目前只经过本仓库检查器的判断。
 
 ## 🏗️ 构建与发布
 

@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-116-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-117-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.0.7` |
 | Maturité | Échafaudage |
-| Tests | 116 |
+| Tests | 117 |
 | Pile technique | Markdown, Python 3.10+ |
 | Sur du matériel réel | Pas encore exécuté sur du matériel |
 
@@ -51,8 +51,8 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
-| Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 116 tests tournent sur un ordinateur et réussissent. |
-| Tests | 🟠 | 116 tests : 80 de la base du dépôt et 36 du contrat, des identités, du lien d'état, de l'échange de fichiers et du manifeste. |
+| Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 117 tests tournent sur un ordinateur et réussissent. |
+| Tests | 🟠 | 117 tests : 80 de la base du dépôt et 36 du contrat, des identités, du lien d'état, de l'échange de fichiers et du manifeste. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
 | Exigences | 🟠 | Sur les 11 exigences, 3 sont mises en œuvre, 5 sont au stade de prototype et 3 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 | Fonction prévue | 🔴 | Pas commencée : il n'y a pas d'adaptateur et aucun des quatre liens ne fonctionne. |
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 Tests
 
-Il y a 116 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), et ils réussissent : 80 de la base et 36 du contrat (ses vecteurs, le vérificateur de référence, le manifeste), des identités, du lien d'état et de l'échange de fichiers. Seuls les vérificateurs de ce dépôt ont jugé les vecteurs.
+Il y a 117 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), et ils réussissent : 80 de la base et 36 du contrat (ses vecteurs, le vérificateur de référence, le manifeste), des identités, du lien d'état et de l'échange de fichiers. Seuls les vérificateurs de ce dépôt ont jugé les vecteurs.
 
 ## 🏗️ Compilation et publication
 

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The documented commands start (fix):** `python -I tools/bridge_exchange.py` and `bridge_identity.py` stopped because they could not find the module next to them.
+
 - A zizmor check of the GitHub workflows runs on every pull request and push that changes them; it is advice, only findings of high severity or above fail the run.
 
 ## [0.0.7] - Fixes and improvements
