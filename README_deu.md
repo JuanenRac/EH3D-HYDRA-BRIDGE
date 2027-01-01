@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-117-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-120-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.0.7` |
 | Reifegrad | Gerüst |
-| Tests | 117 |
+| Tests | 120 |
 | Technologie-Stack | Markdown, Python 3.10+ |
 | Auf echter Hardware | Noch nicht auf Hardware ausgeführt |
 
@@ -51,8 +51,8 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
-| Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 117 Tests laufen auf einem Rechner und bestehen. |
-| Tests | 🟠 | 117 Tests: 80 der Basis des Repositorys und 36 für den Vertrag, die Identitäten, die Zustandsverbindung, den Dateiaustausch und das Manifest. |
+| Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 120 Tests laufen auf einem Rechner und bestehen. |
+| Tests | 🟠 | 120 Tests: 81 der Basis des Repositorys und 38 für den Vertrag, die Identitäten, die Zustandsverbindung, den Dateiaustausch und das Manifest. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Anforderungen | 🟠 | Von den 11 Anforderungen sind 3 umgesetzt, 5 im Prototyp und 3 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 | Geplante Funktion | 🔴 | Nicht begonnen: Es gibt keinen Adapter, und keine der vier Verbindungen funktioniert. |
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 Tests
 
-Es gibt 117 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen: 80 der Basis und 36 für den Vertrag (seine Vektoren, der Referenzprüfer, das Manifest), die Identitäten, die Zustandsverbindung und den Dateiaustausch. Die Vektoren haben bisher nur die Prüfer dieses Repositorys beurteilt.
+Es gibt 120 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen: 81 der Basis und 38 für den Vertrag (seine Vektoren, der Referenzprüfer, das Manifest), die Identitäten, die Zustandsverbindung und den Dateiaustausch. Die Vektoren haben bisher nur die Prüfer dieses Repositorys beurteilt.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -135,7 +135,7 @@ EH3D-HYDRA-BRIDGE/
 
 **Als Nächstes**
 
-* Den Vertrag mit HYDRA-UMC vereinbaren, entscheiden, wem der Adapter auf dessen Seite gehört, dann die Identitäten und die erste Verbindung mit Tests schreiben.
+* Ein Programm von HYDRA-UMC die Vektoren beurteilen lassen, den Transport mit Client-Zertifikaten schreiben und dann die erste Verbindung.
 
 ## 🌍 Sprachen
 

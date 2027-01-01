@@ -34,6 +34,13 @@ def table_rows(path: Path) -> list[list[str]]:
 
 
 class DocumentTests(unittest.TestCase):
+    def test_no_page_says_there_is_no_code_while_the_checkers_exist(self) -> None:
+        self.assertTrue(list((ROOT / "tools").glob("bridge_*.py")))
+        for name in ("THREAT_MODEL.md", "RULES.md", "SCOPE.md"):
+            text = (ROOT / "docs" / name).read_text(encoding="utf-8").lower()
+            for claim in ("no code yet", "has no code", "nothing has been built or run"):
+                self.assertNotIn(claim, text, name)
+
     def test_the_register_of_requirements_agrees_with_the_status_page(self) -> None:
         rows = [r for r in table_rows(ROOT / "docs" / "REQUIREMENTS.md") if r[0].startswith("HBRI-")]
         self.assertTrue(rows, "the register has no requirement")

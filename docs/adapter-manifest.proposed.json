@@ -54,6 +54,18 @@
     {
       "name": "state.cell",
       "mode": "read"
+    },
+    {
+      "name": "assembly.request",
+      "mode": "read"
+    },
+    {
+      "name": "vision.template",
+      "mode": "read"
+    },
+    {
+      "name": "twin.model",
+      "mode": "read"
     }
   ]
 }

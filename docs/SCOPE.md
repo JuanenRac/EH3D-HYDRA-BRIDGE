@@ -19,7 +19,7 @@ The adapter between the EH3D and HYDRA-UMC ecosystems: it talks to the EH3D serv
 * The emergency stop and the motion limits belong to HYDRA-UMC and to the machine; EH3D cannot bypass them and the bridge sends no motion command.
 * A.R.M.O.R. is outside the bridge.
 * Nothing is implemented before the contract of the bridge is written and accepted.
-* Nothing here has been built or run: the evidence of every capability is `none`.
+* Only the contract, its checkers and the exchange of files run, in their own tests; nothing has run against HYDRA-UMC.
 
 ## Where it sits
 

@@ -27,7 +27,8 @@ class ManifestTests(unittest.TestCase):
     def test_every_capability_is_a_type_of_the_contract_named_once(self) -> None:
         names = [capability["name"] for capability in MANIFEST["capabilities"]]
         self.assertEqual(len(names), len(set(names)))
-        self.assertLessEqual(set(names), set(bc.TYPES))
+        # every type the contract carries is declared, or the hub would not know that it exists
+        self.assertEqual(set(names), set(bc.TYPES))
         self.assertEqual(MANIFEST["protocol"], f"{bc.CONTRACT}/{bc.VERSION}")
 
     def test_it_holds_no_credential_only_where_one_would_be(self) -> None:

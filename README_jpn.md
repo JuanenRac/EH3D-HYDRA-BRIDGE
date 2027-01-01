@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-117-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-120-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | バージョン | `0.0.7` |
 | 成熟度 | 足場 |
-| テスト | 117 |
+| テスト | 120 |
 | 技術スタック | Markdown, Python 3.10+ |
 | 実機での動作 | まだハードウェアでは実行していません |
 
@@ -51,8 +51,8 @@ GPL-3.0-or-later - see LICENSE
 
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
-| リポジトリ チェック | 🟡 | リポジトリ チェック、画像のチェック、117 件のテストはコンピューター上で実行され、通っています。 |
-| テスト | 🟠 | 117 件：リポジトリの基盤が 80 件、契約、アイデンティティ、状態リンク、ファイル交換、マニフェストが 36 件。 |
+| リポジトリ チェック | 🟡 | リポジトリ チェック、画像のチェック、120 件のテストはコンピューター上で実行され、通っています。 |
+| テスト | 🟠 | 120 件：リポジトリの基盤が 81 件、契約、アイデンティティ、状態リンク、ファイル交換、マニフェストが 38 件。 |
 | 実機 | 🟠 | どの機械やボードでも実行していません。ここにあるものは、ハードウェア上で試していません。 |
 | 要件 | 🟠 | 11 件の要件のうち、3 件は実装済み、5 件はプロトタイプ、3 件は計画段階です。検証済みのものはなく、すべてテストが作ったデータでしか動かしていません。 |
 | 計画中の機能 | 🔴 | 未着手：アダプターはなく、4 つの連携はいずれも動きません。 |
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 テスト
 
-テストは 117 件あり （`python -I -m unittest discover -s tools -p "test_*.py"`）、すべて通ります：基盤が 80 件、契約（ベクトル、参照検査ツール、マニフェスト）、アイデンティティ、状態リンク、ファイル交換が 36 件。ベクトルを判定したのはこのリポジトリの検査ツールだけです。
+テストは 120 件あり （`python -I -m unittest discover -s tools -p "test_*.py"`）、すべて通ります：基盤が 81 件、契約（ベクトル、参照検査ツール、マニフェスト）、アイデンティティ、状態リンク、ファイル交換が 38 件。ベクトルを判定したのはこのリポジトリの検査ツールだけです。
 
 ## 🏗️ ビルドとリリース
 
@@ -135,7 +135,7 @@ EH3D-HYDRA-BRIDGE/
 
 **次のステップ**
 
-* HYDRA-UMC と契約を合意し、先方のアダプターの所有者を決めてから、認証と最初の連携をテスト付きで作成します。
+* HYDRA-UMC のプログラムでベクトルを判定し、クライアント証明書を使う通信路を書き、その後に最初の接続を作る。
 
 ## 🌍 言語
 

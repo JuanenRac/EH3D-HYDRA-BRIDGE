@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- A text with a lone surrogate, a control character of the second block or a character that turns its direction is refused, and the contract says that characters are code points and how whole numbers are written; seven new vectors.
+- The proposed manifest declares the three types that were missing.
+- On Linux a file of the exchange gets the usual permissions of a new file instead of being readable only by who stored it.
+- The roadmap of the README files and the documents no longer ask for what is already done or say that there is no code.
+
 - **The documented commands start (fix):** `python -I tools/bridge_exchange.py` and `bridge_identity.py` stopped because they could not find the module next to them.
 
 - A zizmor check of the GitHub workflows runs on every pull request and push that changes them; it is advice, only findings of high severity or above fail the run.

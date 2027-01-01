@@ -10,6 +10,7 @@ import contextlib
 import copy
 import io
 import json
+import os
 import random
 import tempfile
 import unittest
@@ -44,6 +45,13 @@ class ExchangeTests(unittest.TestCase):
         found = copy.deepcopy(next(case["message"] for case in VECTORS["messages"] if case["valid"] and case["message"]["type"] == "assembly.request"))
         found["artifacts"] = [bom, placement]
         return found
+
+    @unittest.skipUnless(os.name == "posix", "the permissions of a file are those of Linux")
+    def test_a_stored_file_can_be_read_by_whoever_may_read_a_new_file(self) -> None:
+        before = os.umask(0o022)
+        self.addCleanup(os.umask, before)
+        cited = be.put(self.folder, self.source("a.csv", b"one"), "bom", "text/csv")
+        self.assertEqual((self.folder / cited["sha256"]).stat().st_mode & 0o777, 0o644)
 
     def test_a_file_goes_and_comes_back_by_its_hash(self) -> None:
         random_bytes = random.Random(8)

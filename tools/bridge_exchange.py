@@ -54,6 +54,14 @@ def _copy_hashing(source: Path, folder: Path, limit: int) -> tuple[Path, str, in
     return part, digest.hexdigest(), size
 
 
+def _usual_mode(path: Path) -> None:
+    """A temporary file is only readable by who made it: give it the permissions of any new file, so that the other side can read the folder."""
+    if os.name == "posix":
+        mask = os.umask(0)
+        os.umask(mask)
+        path.chmod(0o666 & ~mask)
+
+
 def put(folder: Path, source: Path, role: str, media_type: str) -> dict:
     """Store `source` under its SHA-256 and return the artifact that cites it. The same content is stored once; a damaged copy is written again."""
     if role not in ROLES:
@@ -65,6 +73,7 @@ def put(folder: Path, source: Path, role: str, media_type: str) -> dict:
         problem = contract._artifact_problem(artifact)
         if problem:
             raise Refused(problem)
+        _usual_mode(part)
         os.replace(part, folder / sha256)
     finally:
         part.unlink(missing_ok=True)
@@ -85,6 +94,7 @@ def fetch(folder: Path, artifact: dict, destination: Path) -> None:
             raise Refused("the size is not the cited one")
         if sha256 != artifact["sha256"]:
             raise Refused("the sha256 is not the cited one")
+        _usual_mode(part)
         os.replace(part, destination)
     finally:
         part.unlink(missing_ok=True)
