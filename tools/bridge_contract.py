@@ -27,10 +27,13 @@ MAX_ARTIFACT_BYTES = 268_435_456
 _ID = re.compile(r"[A-Za-z0-9_-]{8,64}\Z")
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 _MEDIA = re.compile(r"[a-z0-9][a-z0-9.+-]{0,63}/[a-z0-9][a-z0-9.+-]{0,63}\Z")
+# control characters (C0, delete, C1), lone surrogates (no UTF-8 writes them) and the characters that change the direction of a text
+_UNWRITABLE = re.compile("[\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\ud800-\udfff]")
 
 
 def _text(value: object, longest: int = 128, shortest: int = 1) -> bool:
-    return isinstance(value, str) and shortest <= len(value) <= longest and not any(ord(char) < 32 or ord(char) == 127 for char in value)
+    # the length is counted in Unicode code points
+    return isinstance(value, str) and shortest <= len(value) <= longest and not _UNWRITABLE.search(value)
 
 
 def _count(value: object, lowest: int = 0, highest: int = 1_000_000_000) -> bool:

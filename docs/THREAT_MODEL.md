@@ -1,6 +1,6 @@
 # EH3D-HYDRA-BRIDGE: threat model
 
-Basic model for a project that has no code yet. Every row is a plan, not a result: no mitigation exists and no test has been run. The rows are the threats to design against from the first line of code.
+Basic model. The contract, its reference checkers and the exchange of files are written and tested; the adapter and the transport are not, so every row about them is a plan, not a result. The rows are the threats to design against from the first line of code.
 
 | Threat | Planned mitigation | Planned test | State | Residual risk |
 |---|---|---|---|---|

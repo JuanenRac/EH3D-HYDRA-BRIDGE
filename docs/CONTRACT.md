@@ -37,7 +37,7 @@ The list is closed: **there is no type that commands a machine**, so a request t
 | `state.cell` | hydra | `cell`, `state`, `emergencyStop` (true or false), `sequence` | none |
 | `twin.model` | eh3d | `project`, `kind` (`board` or `enclosure`) | one `model` |
 
-Identifiers and names are texts of 1 to 128 characters without control characters; `reason` may be empty and has at most 512. Counts and sequences are whole numbers from 0 to 1000000000 (`boards` from 1 to 10000).
+Identifiers and names are texts of 1 to 128 characters; `reason` may be empty and has at most 512. A character is a Unicode code point (not a UTF-16 unit or a byte). No text holds a control character (U+0000 to U+001F and U+007F to U+009F), a lone surrogate or a character that changes the direction of the text (U+061C, U+200E, U+200F, U+202A to U+202E and U+2066 to U+2069). Counts and sequences are whole numbers from 0 to 1000000000 (`boards` from 1 to 10000), written without a decimal point or an exponent: `7.0` is refused.
 
 `state.cell` is **read only** for EH3D: it shows the state of the cell, emergency stop included, and no message of EH3D answers it or changes it. A receiver that has not heard the state for longer than its own time limit shows it as unknown, never as safe.
 

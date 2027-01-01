@@ -647,6 +647,125 @@
    "name": "a list instead of an object",
    "valid": false,
    "raw": "[]"
+  },
+  {
+   "name": "an identifier of 128 code points outside the basic plane",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27\ud83d\udd27",
+     "state": "running",
+     "reason": ""
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "an identifier of 129 code points",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "state": "running",
+     "reason": ""
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a reason of 512 code points",
+   "valid": true,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "req-1",
+     "state": "running",
+     "reason": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a reason of 513 code points",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "req-1",
+     "state": "running",
+     "reason": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a text with a control character of the second block",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "req-1",
+     "state": "running",
+     "reason": "a\u0085b"
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a text with a lone surrogate",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "req-1",
+     "state": "running",
+     "reason": "a\ud800b"
+    },
+    "artifacts": []
+   }
+  },
+  {
+   "name": "a text with a character that turns its direction around",
+   "valid": false,
+   "message": {
+    "contract": "eh3d-hydra-bridge",
+    "version": "0.1",
+    "messageId": "msg-00000001",
+    "sender": "hydra",
+    "type": "assembly.status",
+    "payload": {
+     "requestId": "req-1",
+     "state": "running",
+     "reason": "a\u202eb"
+    },
+    "artifacts": []
+   }
   }
  ],
  "artifacts": [

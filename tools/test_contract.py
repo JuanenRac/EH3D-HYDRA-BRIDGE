@@ -72,7 +72,15 @@ class ContractTests(unittest.TestCase):
                 if value != base[field]:
                     self.assertTrue(problem is None or isinstance(problem, str))
 
-    def test_the_command_says_64_for_a_wrong_use_and_0_for_the_vectors(self) -> None:
+    def test_a_text_that_cannot_be_written_or_counted_alike_everywhere_is_refused(self) -> None:
+        base = valid("state of the cell")
+        for cell in ("a\ud800", "a\x85", "a\u202e"):
+            message = {**base, "payload": {**base["payload"], "cell": cell}}
+            self.assertIn("cell", bc.check_message(json.dumps(message).encode()), ascii(cell))
+        message = {**base, "payload": {**base["payload"], "cell": "\U0001f527" * 128}}
+        self.assertIsNone(bc.check_message(json.dumps(message).encode()))
+
+    def test_the_command_says_2_for_a_wrong_use_and_0_for_the_vectors(self) -> None:
         self.assertEqual(bc.main([]), 2)
         self.assertEqual(bc.main(["--bogus"]), 2)
         self.assertEqual(bc.main(["--help"]), 0)

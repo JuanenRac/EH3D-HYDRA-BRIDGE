@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-117-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-120-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.0.7` |
 | Maturità | Impalcatura |
-| Test | 117 |
+| Test | 120 |
 | Stack tecnologico | Markdown, Python 3.10+ |
 | Su hardware reale | Non ancora eseguito su hardware |
 
@@ -51,8 +51,8 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 
 | Area | Stato | Cosa significa qui |
 |---|---|---|
-| Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 117 test girano su un computer e passano. |
-| Test | 🟠 | 117 test: 80 della base del repository e 36 del contratto, delle identità, del collegamento di stato, dello scambio di file e del manifesto. |
+| Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 120 test girano su un computer e passano. |
+| Test | 🟠 | 120 test: 81 della base del repository e 38 del contratto, delle identità, del collegamento di stato, dello scambio di file e del manifesto. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
 | Requisiti | 🟠 | Dei 11 requisiti, 3 sono implementati, 5 a livello di prototipo e 3 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
 | Funzione pianificata | 🔴 | Non iniziata: non c'è un adattatore e nessuno dei quattro collegamenti funziona. |
@@ -87,7 +87,7 @@ python -I tools/bridge_contract.py contract/vectors.json
 
 ## 🧪 Test
 
-Ci sono 117 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano: 80 della base e 36 del contratto (i suoi vettori, il verificatore di riferimento, il manifesto), delle identità, del collegamento di stato e dello scambio di file. I vettori li hanno giudicati solo i verificatori di questo repository.
+Ci sono 120 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano: 81 della base e 38 del contratto (i suoi vettori, il verificatore di riferimento, il manifesto), delle identità, del collegamento di stato e dello scambio di file. I vettori li hanno giudicati solo i verificatori di questo repository.
 
 ## 🏗️ Compilazione e rilascio
 
@@ -135,7 +135,7 @@ EH3D-HYDRA-BRIDGE/
 
 **Prossimi passi**
 
-* Concordare il contratto con HYDRA-UMC, decidere chi possiede l'adattatore dal suo lato, poi scrivere le identità e il primo collegamento con i test.
+* Far giudicare i vettori da un programma di HYDRA-UMC, scrivere il trasporto con certificati client e poi il primo collegamento.
 
 ## 🌍 Lingue
 
