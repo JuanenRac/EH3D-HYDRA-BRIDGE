@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.8] - Stricter texts of the exchange and commands that start
+
+**Contract:** unsafe characters in a text are refused and the missing types are declared in the proposed manifest.
+
+**Fixes:** the documented commands start, and files of the exchange get the usual permissions on Linux.
+
 ### Fixed
 
 - A text with a lone surrogate, a control character of the second block or a character that turns its direction is refused, and the contract says that characters are code points and how whole numbers are written; seven new vectors.
